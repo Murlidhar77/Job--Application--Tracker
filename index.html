@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./src/css/index.css" />
+    <title>Document</title>
+  </head>
+  <body>
+    <!-- NAvbar -->
+    <nav>
+      <section class="left">
+        <h1>Welcome Back!</h1>
+        <p>
+          Your Carrer Journey Starts Here Track and Manage your Job Application
+        </p>
+      </section>
+      <section class="right">
+        <div class="inp">
+          <i data-lucide="search"></i>
+          <span>⌘ K</span>
+          <input type="text" name="" placeholder="Search here" />
+        </div>
+        <i class="bell" data-lucide="bell"></i>
+        <button class="add-application">
+          <i data-lucide="plus"></i>Add Application
+        </button>
+      </section>
+    </nav>
+
+    <!-- Sidebar -->
+    <aside>
+      <section class="big-top">
+        <section class="top">
+          <img src="/images/logo.png" alt="">
+          <h2>Apply <span class="blue">Track</span></h2>
+          <span class="line"></span>
+        </section>
+        <section class="mid-logs">
+          <p class="sidebar-label">Workspace</p>
+          <h1 class="active-logs"><i data-lucide="layout-dashboard"></i>Dashborad</h1>
+          <h1><i data-lucide="calendar-days"></i>My Application</h1>
+          <h1><i data-lucide="chart-no-axes-combined"></i>Kanaban Board</h1>
+          <h1><i data-lucide="calendar-days"></i>Interviews</h1>
+          <h1><i data-lucide="file-search"></i>Analytics</h1>
+        </section>
+        <section class="semi-mid-logs">
+          <p class="sidebar-label">Others</p>
+          <span class="new-line"></span>
+          <h1><i data-lucide="file-search"></i> Resume Analyzer</h1>
+        </section>
+      </section>
+      <section class="big-end">
+        <section class="mid-end">
+          <article>
+            <img src="" alt="logo" />
+            <h4>Weekly goal</h4>
+            <p>6 outof 8 application</p>
+            <span class="graph-line"></span>
+          </article>
+        </section>
+        <div class="profile">
+        <div class="info">
+         <h2 id="company-name" >Li</h2>
+        </div>
+        <div class="details">
+          <h3>Name</h3>
+          <p>Description</p>
+        </div>
+        <button class="menu-btn" aria-label="More options">•••</button>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Main -->
+    <main id="Containt-bar"></main>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>

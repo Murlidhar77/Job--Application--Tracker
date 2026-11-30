@@ -1,0 +1,72 @@
+@font-face {
+    font-family: 'nimbus-sans-l-regular-condensed';
+    src: url('nimbus-sans-l_regular-condensed.eot');
+    src: url('nimbus-sans-l_regular-condensed.eot?#iefix') format('embedded-opentype'),
+         url('nimbus-sans-l_regular-condensed.woff') format('woff'),
+         url('nimbus-sans-l_regular-condensed.ttf') format('truetype'),
+         url('nimbus-sans-l_regular-condensed.svg#nimbus-sans-l-regular-condensed') format('svg');
+}
+
+@font-face {
+    font-family: 'nimbus-sans-l-bold-italic';
+    src: url('nimbus-sans-l_bold-italic.eot');
+    src: url('nimbus-sans-l_bold-italic.eot?#iefix') format('embedded-opentype'),
+         url('nimbus-sans-l_bold-italic.woff') format('woff'),
+         url('nimbus-sans-l_bold-italic.ttf') format('truetype'),
+         url('nimbus-sans-l_bold-italic.svg#nimbus-sans-l-bold-italic') format('svg');
+}
+
+@font-face {
+    font-family: 'nimbus-sans-l-regular-condensed-italic';
+    src: url('nimbus-sans-l_regular-condensed-italic.eot');
+    src: url('nimbus-sans-l_regular-condensed-italic.eot?#iefix') format('embedded-opentype'),
+         url('nimbus-sans-l_regular-condensed-italic.woff') format('woff'),
+         url('nimbus-sans-l_regular-condensed-italic.ttf') format('truetype'),
+         url('nimbus-sans-l_regular-condensed-italic.svg#nimbus-sans-l-regular-condensed-italic') format('svg');
+}
+
+@font-face {
+    font-family: 'nimbus-sans-l-bold-condensed-italic';
+    src: url('nimbus-sans-l_bold-condensed-italic.eot');
+    src: url('nimbus-sans-l_bold-condensed-italic.eot?#iefix') format('embedded-opentype'),
+         url('nimbus-sans-l_bold-condensed-italic.woff') format('woff'),
+         url('nimbus-sans-l_bold-condensed-italic.ttf') format('truetype'),
+         url('nimbus-sans-l_bold-condensed-italic.svg#nimbus-sans-l-bold-condensed-italic') format('svg');
+}
+
+@font-face {
+    font-family: 'nimbus-sans-l-bold';
+    src: url('nimbus-sans-l_bold.eot');
+    src: url('nimbus-sans-l_bold.eot?#iefix') format('embedded-opentype'),
+         url('nimbus-sans-l_bold.woff') format('woff'),
+         url('nimbus-sans-l_bold.ttf') format('truetype'),
+         url('nimbus-sans-l_bold.svg#nimbus-sans-l-bold') format('svg');
+}
+
+@font-face {
+    font-family: 'nimbus-sans-l-regular';
+    src: url('nimbus-sans-l_regular.eot');
+    src: url('nimbus-sans-l_regular.eot?#iefix') format('embedded-opentype'),
+         url('nimbus-sans-l_regular.woff') format('woff'),
+         url('nimbus-sans-l_regular.ttf') format('truetype'),
+         url('nimbus-sans-l_regular.svg#nimbus-sans-l-regular') format('svg');
+}
+
+@font-face {
+    font-family: 'nimbus-sans-l-regular-italic';
+    src: url('nimbus-sans-l_italic.eot');
+    src: url('nimbus-sans-l_italic.eot?#iefix') format('embedded-opentype'),
+         url('nimbus-sans-l_italic.woff') format('woff'),
+         url('nimbus-sans-l_italic.ttf') format('truetype'),
+         url('nimbus-sans-l_italic.svg#nimbus-sans-l-regular-italic') format('svg');
+}
+
+@font-face {
+    font-family: 'nimbus-sans-l-bold-condensed';
+    src: url('nimbus-sans-l_bold-condensed.eot');
+    src: url('nimbus-sans-l_bold-condensed.eot?#iefix') format('embedded-opentype'),
+         url('nimbus-sans-l_bold-condensed.woff') format('woff'),
+         url('nimbus-sans-l_bold-condensed.ttf') format('truetype'),
+         url('nimbus-sans-l_bold-condensed.svg#nimbus-sans-l-bold-condensed') format('svg');
+}
+
