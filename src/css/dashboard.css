@@ -1,0 +1,20 @@
+.main-dashboard {
+  width: 100%;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  font-family: "Manrope", sans-serif;
+  gap: 15px;
+  background-color: var();
+}
+
+.main-top {
+  display: flex;
+  flex-direction: column;
+}
+
+.Cards{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
