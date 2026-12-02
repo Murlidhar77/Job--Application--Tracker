@@ -1,0 +1,97 @@
+:root {
+  /* ---------- Brand ---------- */
+  --color-primary-50: #eff5ff;
+  --color-primary-100: #e3edff;
+  --color-primary-200: #c7dbff;
+  --color-primary-300: #9bbdff;
+  --color-primary-400: #5f95fa;
+  --color-primary-500: #3b78f2;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4fd7;
+  --color-primary-800: #1e40af;
+
+  --color-primary: var(--color-primary-600);
+  --color-primary-hover: var(--color-primary-700);
+  --color-primary-soft: var(--color-primary-100);
+  --color-on-primary: #ffffff;
+
+  /* ---------- Neutrals (cool slate) ---------- */
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #f8fafc;
+  --color-neutral-100: #f1f5f9;
+  --color-neutral-200: #e5e9f0;
+  --color-neutral-300: #d3d9e3;
+  --color-neutral-400: #a3acbb;
+  --color-neutral-500: #7a8599;
+  --color-neutral-600: #5b6577;
+  --color-neutral-700: #3b4456;
+  --color-neutral-800: #1e2638;
+  --color-neutral-900: #0b1220;
+
+  /* ---------- Semantic surfaces & text ---------- */
+  --bg-app: var(--color-neutral-0);
+  --bg-sidebar: var(--color-neutral-0);
+  --bg-card: var(--color-neutral-0);
+  --bg-muted: var(--color-neutral-50);
+  --bg-hover: var(--color-neutral-50);
+
+  --border-default: var(--color-neutral-200);
+  --border-subtle: var(--color-neutral-100);
+  --border-strong: var(--color-neutral-300);
+
+  --text-primary: var(--color-neutral-900);
+  --text-secondary: var(--color-neutral-600);
+  --text-muted: var(--color-neutral-500);
+  --text-disabled: var(--color-neutral-400);
+  --text-link: var(--color-primary-600);
+
+  /* ---------- Status / pipeline stages ---------- */
+  --stage-saved: #94a3b8;
+  --stage-applied: #3b82f6;
+  --stage-screening: #dfd2fe;
+  --stage-interview: #f59e0b;
+  --stage-offer: #10b981;
+
+  --stage-saved-bg: #f1f5f9;
+  --stage-applied-bg: #dbeafe;
+  --stage-screening-bg: #ede9fe;
+  --stage-interview-bg: #fef3c7;
+  --stage-offer-bg: #d1fae5;
+
+  --stage-saved-text: #475569;
+  --stage-applied-text: #1d4ed8;
+  --stage-screening-text: #6d28d9;
+  --stage-interview-text: #b45309;
+  --stage-offer-text: #047857;
+
+  /* ---------- Feedback ---------- */
+  --color-success: #10b981;
+  --color-success-text: #059669;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-info: var(--color-primary-600);
+
+  /* ---------- Stat-card icon chips ---------- */
+  --chip-blue-bg: #e8f0fe;
+  --chip-blue-fg: #2563eb;
+  --chip-purple-bg: #efeafe;
+  --chip-purple-fg: #7c3aed;
+  --chip-orange-bg: #fff3e0;
+  --chip-orange-fg: #f97316;
+  --chip-green-bg: #e3f8ee;
+  --chip-green-fg: #10b981;
+
+  /* ---------- Company avatar brand colors ---------- */
+  --brand-linear: #5e6ad2;
+  --brand-stripe: #635bff;
+  --brand-notion: #0a0a0a;
+  --brand-airbnb: #ff385c;
+  --brand-figma: #f24e1e;
+
+  /* ---------- Chart ---------- */
+  --chart-line: var(--color-primary-600);
+  --chart-area-from: rgba(37, 99, 235, 0.1);
+  --chart-area-to: rgba(37, 99, 235, 0.02);
+  --chart-grid: var(--color-neutral-100);
+  --chart-axis-text: var(--color-neutral-500);
+}
