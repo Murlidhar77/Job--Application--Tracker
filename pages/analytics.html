@@ -1,14 +1,17 @@
-<link rel="stylesheet" href=".css">
+
+<link rel="stylesheet" href="/src/css/analytics.css">
+<link rel="stylesheet" href="/src/css/root.css">
 <section class="Analytics">
-  <section class="top">
+<section class="top">
     <div class="left">
       <h1>Analytics</h1>
-      <p>Understand Your Job Search Performance</p>
+      <p>Understand your job search performance.</p>
     </div>
     <div class="right">
-      <button class="add-application">Add Application</button>
+      <button class="add-application"><i data-lucide="plus"></i> Add application</button>
     </div>
   </section>
+
   <section class="Cards">
     <!-- card-one -->
     <div class="stat-card">
@@ -16,55 +19,75 @@
         <span class="stat-label">Response rate</span>
         <i data-lucide="target" class="stat-icon"></i>
       </div>
-      <div id="stat-value-res">57%</div>
+      <div class="stat-value" id="stat-value-res">57%</div>
       <div class="stat-change">+8.4% from last month</div>
     </div>
 
     <!-- card-two -->
     <div class="stat-card">
       <div class="stat-header">
-        <span class="stat-label">interview rate</span>
-        <i data-lucide="target" class="stat-icon"></i>
+        <span class="stat-label">Interview rate</span>
+        <i data-lucide="video" class="stat-icon"></i>
       </div>
-      <div id="stat-value-interview">27%</div>
-      <div class="stat-change">+8.4% from last month</div>
-
-      <!-- card - three -->
-      <div class="stat-card">
-        <div class="stat-header">
-          <span class="stat-label">Offer rate</span>
-          <i data-lucide="target" class="stat-icon"></i>
-        </div>
-        <div id="stat-value-offer">57%</div>
-        <div class="stat-change">+8.4% from last month</div>
-      </div>
+      <div class="stat-value" id="stat-value-interview">29%</div>
+      <div class="stat-change">2 of 7 applications</div>
     </div>
 
-    <!-- card-four  -->
+    <!-- card-three -->
     <div class="stat-card">
       <div class="stat-header">
-        <span class="stat-label">Avg Response rate</span>
-        <i data-lucide="target" class="stat-icon"></i>
+        <span class="stat-label">Offer rate</span>
+        <i data-lucide="circle-check" class="stat-icon"></i>
       </div>
-      <div id="stat-value-avg">57%</div>
-      <div class="stat-change">+8.4% from last month</div>
+      <div class="stat-value" id="stat-value-offer">29%</div>
+      <div class="stat-change">Above 10% benchmark</div>
+    </div>
+
+    <!-- card-four -->
+    <div class="stat-card">
+      <div class="stat-header">
+        <span class="stat-label">Avg. response time</span>
+        <i data-lucide="clock" class="stat-icon"></i>
+      </div>
+      <div class="stat-value" id="stat-value-avg">6.2d</div>
+      <div class="stat-change">1.3 days faster</div>
     </div>
   </section>
 
   <!-- Graph section -->
   <section class="graph-section">
-
     <!-- graph-one -->
     <section class="graph-one">
-      <canvas id="bar-graph"></canvas>
+      <div class="graph-head">
+        <div>
+          <h2>Application performance</h2>
+          <p>Applications and responses over time</p>
+        </div>
+        <select class="range-select" aria-label="Time range">
+          <option>Last 6 months</option>
+          <option>Last 3 months</option>
+          <option>Last 12 months</option>
+        </select>
+      </div>
+      <div class="chart-wrap bar-wrap"><canvas id="bar-graph"></canvas></div>
     </section>
 
-
-    <!-- graph two -->
-     <section class="graph-two">
-        <canvas id="pie-graph"></canvas>
-     </section>
-
-     
+    <!-- graph-two -->
+    <section class="graph-two">
+      <div class="graph-head">
+        <div>
+          <h2>Stage distribution</h2>
+          <p>Where your applications stand</p>
+        </div>
+      </div>
+      <div class="chart-wrap pie-wrap"><canvas id="pie-graph"></canvas></div>
+      <ul class="legend">
+        <li><span class="dot" style="background:var(--stage-applied)"></span>Applied<b>2</b></li>
+        <li><span class="dot" style="background:var(--stage-screening)"></span>Screening<b>0</b></li>
+        <li><span class="dot" style="background:var(--stage-interview)"></span>Interview<b>0</b></li>
+        <li><span class="dot" style="background:var(--stage-offer)"></span>Offer<b>2</b></li>
+        <li><span class="dot" style="background:var(--stage-saved)"></span>Rejected<b>2</b></li>
+      </ul>
+    </section>
   </section>
 </section>

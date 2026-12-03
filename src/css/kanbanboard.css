@@ -1,0 +1,367 @@
+.kanaban-board {
+  padding: 28px 28px 40px;
+  min-height: 100vh;
+  font-family: "Manrope", sans-serif;
+  background-color: var(--color-neutral-50);
+}
+
+.kanaban-board > .top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.kanaban-board > .top h1 {
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-neutral-900);
+}
+
+.kanaban-board > .top p {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.add-application {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  background-color: var(--chip-blue-fg);
+  color: var(--bg-app);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.1px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease,
+    box-shadow 0.2s ease;
+}
+
+.add-application:hover {
+  transform: scale(1.02);
+  background-color: var(--color-primary-600);
+  box-shadow: 0 4px 10px rgba(35, 71, 217, 0.35);
+}
+
+.add-application:active {
+  background-color: var(--color-primary-700);
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.add-application:focus-visible {
+  outline: 3px solid rgba(35, 71, 217, 0.4);
+  outline-offset: 2px;
+}
+
+
+.section-kaban-board {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-around;
+  gap: 32px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+}
+
+
+.column {
+  flex: 0 0 247px;
+  width: 247px;
+  min-height: 506px;
+  padding: 11px;
+  background: var(--color-neutral-200);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-radius: 10px;
+}
+
+.column.saved {
+  --stage: var(--stage-saved);
+}
+.column.applied {
+  --stage: var(--stage-applied);
+}
+.column.screening {
+  --stage: var(--stage-screening);
+}
+.column.interview {
+  --stage: var(--stage-interview);
+}
+.column.offer {
+  --stage: var(--stage-offer);
+}
+
+.column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 24px;
+  padding-left: 2px;
+}
+
+.column-header .left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.column-header .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--stage);
+}
+
+.column-header h2 {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.column-header .count {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-pill);
+  background: var(--border-default);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.column-header .add-kanban {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-disabled);
+  border-radius: 6px;
+}
+.column-header .add-kanban:hover {
+  background: var(--border-default);
+  color: var(--text-muted);
+}
+.column-header .add-kanban svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- card ---------- */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.card:hover,
+.card.is-active {
+  border-color: var(--color-primary-200);
+  box-shadow: var(--ring-focus);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 12px 0;
+}
+
+.company {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  background: var(--color-neutral-900);
+  color: var(--color-on-primary);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.logo.linear {
+  background: var(--brand-linear);
+}
+.logo.stripe {
+  background: var(--brand-stripe);
+}
+.logo.notion {
+  background: var(--brand-notion);
+}
+.logo.airbnb {
+  background: var(--brand-airbnb);
+}
+.logo.figma {
+  background: var(--brand-figma);
+}
+.logo.vercel {
+  background: var(--color-neutral-900);
+}
+
+.company-name {
+  font-size: 8px;
+  color: var(--text-muted);
+}
+
+.menu-btn {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-disabled);
+  border-radius: 5px;
+}
+.menu-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-muted);
+}
+.menu-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.card-body {
+  padding: 10px 12px 12px;
+}
+
+.job-title {
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  font-size: 8px;
+  color: var(--text-muted);
+}
+.location svg {
+  width: 11px;
+  height: 11px;
+  color: var(--text-disabled);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.tag {
+  padding: 4px 6px;
+  border-radius: 5px;
+  background: var(--color-neutral-100);
+  font-size: 7px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.tag.full-time {
+  color: var(--text-link);
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.date,
+.top-choice {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 7.5px;
+}
+
+.date {
+  color: var(--text-muted);
+}
+.date svg {
+  width: 11px;
+  height: 11px;
+  color: var(--text-disabled);
+}
+
+.top-choice {
+  color: var(--color-warning);
+}
+.top-choice svg {
+  width: 11px;
+  height: 11px;
+}
+
+/* ---------- dashed add button ---------- */
+.add-card {
+  width: 100%;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  font-size: 8px;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+.add-card:hover {
+  background: var(--bg-card);
+  border-color: var(--text-disabled);
+}
+.add-card svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 640px) {
+  .kanaban-board {
+    padding: 20px 16px 32px;
+  }
+  .kanaban-board > .top {
+    flex-direction: column;
+  }
+}
