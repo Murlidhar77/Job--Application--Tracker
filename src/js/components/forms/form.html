@@ -1,0 +1,128 @@
+
+<div class="modal-overlay" id="applicationModal" >
+  <link rel="stylesheet" href="/src/css/root.css">
+  <link rel="stylesheet" href="from.css">
+  <section
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    aria-describedby="modalDesc"
+  >
+  
+    <header class="modal__header">
+      <div class="modal__icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+      </div>
+
+      <div class="modal__heading">
+        <h2 id="modalTitle" class="modal__title">Add application</h2>
+        <p id="modalDesc" class="modal__subtitle">Track a new opportunity in your pipeline.</p>
+      </div>
+
+      <button type="button" class="modal__close" id="closeModalBtn" aria-label="Close dialog">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </header>
+
+  
+    <form id="applicationForm" class="modal__form" novalidate>
+      <div class="modal__body">
+
+        <div class="form-group">
+          <label for="company">Company name</label>
+          <input
+            type="text"
+            id="company"
+            name="company"
+            placeholder="e.g. Acme Inc."
+            autocomplete="organization"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="role">Role title</label>
+          <input
+            type="text"
+            id="role"
+            name="role"
+            placeholder="e.g. Senior Product Designer"
+            required
+          />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="location">Location</label>
+            <input
+              type="text"
+              id="location"
+              name="location"
+              placeholder="Remote"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="employmentType">Employment type</label>
+            <select id="employmentType" name="employmentType" required>
+              <option value="full-time" selected>Full-time</option>
+              <option value="part-time">Part-time</option>
+              <option value="contract">Contract</option>
+              <option value="internship">Internship</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="salary">Salary range</label>
+            <input
+              type="text"
+              id="salary"
+              name="salary"
+              placeholder="$120k–$150k"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="stage">Stage</label>
+            <select id="stage" name="status" required>
+              <option value="wishlist">Wishlist</option>
+              <option value="applied" selected>Applied</option>
+              <option value="interview">Interview</option>
+              <option value="offer">Offer</option>
+              <option value="rejected">Rejected</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="dateApplied">Application date</label>
+          <input
+            type="date"
+            id="dateApplied"
+            name="dateApplied"
+            required
+          />
+        </div>
+
+      </div>
+
+      <footer class="modal__footer">
+        <button type="button" class="btn btn--secondary" id="cancelBtn">Cancel</button>
+        <button type="submit" class="btn btn--primary">
+          Add application
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </button>
+      </footer>
+    </form>
+  </section>
+  <script src="form.js"></script>
+</div>

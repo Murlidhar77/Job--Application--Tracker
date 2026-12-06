@@ -47,7 +47,7 @@
 
 
 
-.add-application {
+.add-application-btn {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -71,19 +71,19 @@
     box-shadow 0.2s ease;
 }
 
-.add-application:hover {
+.add-application-btn:hover {
   transform: scale(1.02);
   background-color: var(--color-primary-600);
   box-shadow: 0 4px 10px rgba(35, 71, 217, 0.35);
 }
 
-.add-application:active {
+.add-application-btn:active {
   background-color: var(--color-primary-700);
   transform: translateY(1px);
   box-shadow: none;
 }
 
-.add-application:focus-visible {
+.add-application-btn:focus-visible {
   outline: 3px solid rgba(35, 71, 217, 0.4);
   outline-offset: 2px;
 }
