@@ -2,10 +2,10 @@ import { initApplicationForm } from "./js/components/forms/form.js";
 
 
 async function openApplicationForm() {
-    const response = await fetch("./js/components/forms/form.html");
+    const response = await fetch("/src/js/components/forms/form.html");
 
     const html = await response.text();
-
+ 
     document.getElementById("modal-container").innerHTML = html;
 
     initApplicationForm();

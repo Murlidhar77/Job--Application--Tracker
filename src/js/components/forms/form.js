@@ -1,37 +1,37 @@
-
-import { addApplication } from "../../services/applicationService.js";
+import { addApplication } from "../../service/applicationService.js";
 
 export function initApplicationForm() {
+  const form = document.getElementById("applicationForm");
+  const cancelbtn = document.getElementById("closeModalBtn");
+  const secondcancelbtn = document.getElementById("cancelBtn");
 
-    const form = document.getElementById("applicationForm");
+  cancelbtn.addEventListener("click", function () {
+    document.getElementById("modal-container").innerHTML = "";
+  });
+  secondcancelbtn.addEventListener("click", function () {
+    document.getElementById("modal-container").innerHTML = "";
+  });
+  if (!form) return;
 
-    if (!form) return;
+  function Createdata(form) {
+    let data = Object.fromEntries(new FormData(form));
 
-    function Createdata(form) {
-
-        let data = Object.fromEntries(new FormData(form));
-
-        for (const key in data) {
-            if (typeof data[key] === "string") {
-                data[key] = data[key].trim();
-            }
-        }
-
-        return data;
+    for (const key in data) {
+      if (typeof data[key] === "string") {
+        data[key] = data[key].trim();
+      }
     }
 
-    form.addEventListener("submit", function (e) {
+    return data;
+  }
 
-        e.preventDefault();
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
 
-        const values = Createdata(form);
-
-        addApplication(values);
-
-        form.reset();
-
-        console.log(values);
-
-    });
-
+    const values = Createdata(form);
+    addApplication(values);
+    form.reset();
+    document.getElementById("modal-container").innerHTML = "";
+    console.log(values);
+  });
 }
