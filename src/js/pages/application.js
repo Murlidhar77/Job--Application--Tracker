@@ -1,6 +1,71 @@
+import { getApplications } from "../service/applicationservice.js";
 
-import { getApplications } from "../../services/applicationService.js";
+const colors = [
+  "#6366F1",
+  "#22C55E",
+  "#F97316",
+  "#EC4899",
+  "#8B5CF6",
+  "#06B6D4",
+  "#EAB308",
+  "#EF4444",
+  "#14B8A6",
+  "#A855F7",
+  "#3B82F6",
+  "#F43F5E",
+  "#84CC16",
+  "#D946EF",
+  "#0EA5E9",
+];
 
-const applications = getApplications();
+export function Renderdata() {
+  let tablebody = document.querySelector("#application-body");
+  const applications = getApplications();
+  applications.forEach((element) => {
+    const date = new Date(element.dateApplied);
+    let row = document.createElement("tr");
+    const month = date.toLocaleString("en-US", {
+      month: "short",
+    });
+    const day = date.getDate();
+    let logo = element.company.slice(0, 2).toUpperCase();
+    row.innerHTML = `
+    <td>
+      <div class="company-cell">
+        <div class="logo">${logo}</div>
 
-console.log(applications);
+        <div class="job-info">
+          <h3 class="role">${element.role}</h3>
+          <p class="company-details">
+            ${element.company} · ${element.location}
+          </p>
+        </div>
+      </div>
+    </td>
+
+    <td>
+      <span class="status status--${element.status}">
+        <select name="status">
+          <option value="applied" ${element.status === "applied" ? "selected" : ""}>Applied</option>
+          <option value="screening" ${element.status === "screening" ? "selected" : ""}>Screening</option>
+          <option value="interview" ${element.status === "interview" ? "selected" : ""}>Interview</option>
+          <option value="offer" ${element.status === "offer" ? "selected" : ""}>Offer</option>
+          <option value="rejected" ${element.status === "rejected" ? "selected" : ""}>Rejected</option>
+        </select>
+      </span>
+    </td>
+
+    <td><span class="date">${month} ${day}</span></td>
+
+    <td><span class="salary">${element.salary}</span></td>
+
+    <td>
+      <button class="more-options">   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-ellipsis preview-icon"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+    </td>
+  `;
+    const randomcolors = colors[Math.floor(Math.random() * colors.length)];
+    row.querySelector(".logo").style.backgroundColor = randomcolors;
+    tablebody.appendChild(row);
+  });
+}
+Renderdata();
