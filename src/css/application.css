@@ -226,7 +226,6 @@
 }
 
 
-
 .end {
   width: 100%;
   min-width: 0;
@@ -302,6 +301,69 @@
   width: 8%;
   text-align: right;
 }
+
+
+.dropdown-menu {
+  position: absolute;
+  top: 35px;
+  right: 0;
+  z-index: 9999;
+  width: 145px;
+  padding: 6px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+}
+
+.dropdown-menu.hidden {
+  display: none;
+}
+
+.action-menu {
+  position: relative;
+  z-index: 100;
+}
+
+.dropdown-menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Edit Button */
+.edit-btn:hover {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+/* Delete Button */
+.delete-btn {
+  color: #dc2626 !important;
+}
+
+.delete-btn:hover {
+  background: #fef2f2;
+  color: #b91c1c !important;
+}
+
+.dropdown-menu svg {
+  flex-shrink: 0;
+}
+
 
 
 
