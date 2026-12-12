@@ -18,6 +18,18 @@ const colors = [
   "#0EA5E9",
 ];
 
+ document.addEventListener("click", (e) => {
+
+  const morebutton = e.target.closest(".more-options");
+  if (!morebutton) return;
+  const actionMenu = morebutton.closest(".action-menu");
+  const dropdown = actionMenu.querySelector(".dropdown-menu");
+  dropdown.classList.toggle("hidden");
+
+});
+
+
+
 export function Renderdata() {
   let tablebody = document.querySelector("#application-body");
   const applications = getApplications();
@@ -59,9 +71,35 @@ export function Renderdata() {
 
     <td><span class="salary">${element.salary}</span></td>
 
-    <td>
-      <button class="more-options">   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-ellipsis preview-icon"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
-    </td>
+   <td>
+  <div class="action-menu">
+
+    <button class="more-options">
+      <!-- Your three-dot SVG -->
+      <svg xmlns="http://www.w3.org/2000/svg"
+        width="24" height="24" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round">
+        <circle cx="12" cy="12" r="1"/>
+        <circle cx="19" cy="12" r="1"/>
+        <circle cx="5" cy="12" r="1"/>
+      </svg>
+    </button>
+
+    <div class="dropdown-menu hidden">
+      <button class="edit-btn">
+        <!-- Your edit SVG -->
+        Edit
+      </button>
+
+      <button class="delete-btn">
+        <!-- Your delete SVG -->
+        Delete
+      </button>
+    </div>
+
+  </div>
+</td>
   `;
     const randomcolors = colors[Math.floor(Math.random() * colors.length)];
     row.querySelector(".logo").style.backgroundColor = randomcolors;
