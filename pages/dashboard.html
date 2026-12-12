@@ -1,5 +1,7 @@
+
 <link rel="stylesheet" href="/src/css/dashboard.css" />
 <link rel="stylesheet" href="/src/css/root.css" />
+
 <section class="main-dashboard">
   <section class="main-top">
     <h1>Dashborad</h1>
@@ -49,7 +51,7 @@
         <p class="stat-card__title">Total applications</p>
 
         <div class="stat-card__metric">
-          <strong class="stat-card__value">7</strong>
+          <strong id="total-app" class="stat-card__value">7</strong>
           <span class="stat-card__change">+12%</span>
         </div>
       </div>
@@ -94,11 +96,11 @@
       </header>
 
       <div class="stat-card__body">
-        <p class="stat-card__title">Total applications</p>
+        <p class="stat-card__title">Active applications</p>
 
         <div class="stat-card__metric">
-          <strong class="stat-card__value">7</strong>
-          <span class="stat-card__change">+12%</span>
+          <strong id="active-app" class="stat-card__value">7</strong>
+          <span class="stat-card__change">+2 this week</span>
         </div>
       </div>
     </article>
@@ -144,11 +146,11 @@
       </header>
 
       <div class="stat-card__body">
-        <p class="stat-card__title">Total applications</p>
+        <p class="stat-card__title">Upcoming Interviews</p>
 
         <div class="stat-card__metric">
-          <strong class="stat-card__value">7</strong>
-          <span class="stat-card__change">+12%</span>
+          <strong id="interview-app" class="stat-card__value">7</strong>
+          <span class="stat-card__change">Next in 4 days</span>
         </div>
       </div>
     </article>
@@ -196,11 +198,11 @@
       </header>
 
       <div class="stat-card__body">
-        <p class="stat-card__title">Total applications</p>
+        <p class="stat-card__title">Offers Received</p>
 
         <div class="stat-card__metric">
-          <strong class="stat-card__value">7</strong>
-          <span class="stat-card__change">+12%</span>
+          <strong id="offer-app" class="stat-card__value">7</strong>
+          <span class="stat-card__change">Top 14% Outcome</span>
         </div>
       </div>
     </article>
@@ -302,4 +304,6 @@
       </table>
     </section>
   </section>
+  <script type="module" src="/src/js/pages/dashboard.js"></script>
+  <script type="module" src="/src/main.js"></script>
 </section>
