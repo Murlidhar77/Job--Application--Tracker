@@ -32,9 +32,8 @@ document.addEventListener("click", (e) => {
 
 });
 
-
-export function Renderdata() {
-  let tablebody = document.querySelector("#application-body");
+ let tablebody = document.querySelector("#application-body");
+export function Renderdata(tablebody) {
   const applications = getApplications();
   applications.forEach((element) => {
     const date = new Date(element.dateApplied);
@@ -113,4 +112,4 @@ export function Renderdata() {
     tablebody.appendChild(row);
   });
 }
-Renderdata();
+Renderdata(tablebody);
