@@ -1,5 +1,5 @@
 import { getApplications } from "../service/applicationservice.js";
-
+import { DeleteRow } from "../service/applicationservice.js";
 const colors = [
   "#6366F1",
   "#22C55E",
@@ -18,16 +18,19 @@ const colors = [
   "#0EA5E9",
 ];
 
- document.addEventListener("click", (e) => {
+document.addEventListener("click", (e) => {
 
   const morebutton = e.target.closest(".more-options");
+
   if (!morebutton) return;
+
   const actionMenu = morebutton.closest(".action-menu");
   const dropdown = actionMenu.querySelector(".dropdown-menu");
+
+
   dropdown.classList.toggle("hidden");
 
 });
-
 
 
 export function Renderdata() {
@@ -103,6 +106,10 @@ export function Renderdata() {
   `;
     const randomcolors = colors[Math.floor(Math.random() * colors.length)];
     row.querySelector(".logo").style.backgroundColor = randomcolors;
+    row.querySelector(".delete-btn").addEventListener("click",function () {
+      DeleteRow(element.id)
+      row.remove()
+    })
     tablebody.appendChild(row);
   });
 }

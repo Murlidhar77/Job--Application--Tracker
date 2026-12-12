@@ -7,6 +7,11 @@ function Saveapplication() {
     localStorage.setItem(STORAGE_KEY,JSON.stringify(applications))
 }
 
+export function DeleteRow(id) {
+  applications = applications.filter((val)=> val.id !== id)
+  localStorage.setItem("application",JSON.stringify(applications))
+}
+
 export function addApplication(data) {
     applications.push({
         id:Date.now()
