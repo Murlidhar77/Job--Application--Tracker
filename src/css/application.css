@@ -233,8 +233,7 @@
   border: 1px solid #e5e7eb;
   border-radius: 14px;
   background: #fff;
-  overflow-x: auto;
-  overflow-y: hidden;
+  overflow: visible;
   flex-shrink: 0;
 }
 

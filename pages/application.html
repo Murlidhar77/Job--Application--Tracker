@@ -9,21 +9,11 @@
     </div>
     <div class="right">
       <button class="add-application-btn">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="#e3e3e3"
-          stroke-width="2.25"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          class="lucide lucide-plus preview-icon"
-        >
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e3e3e3"
+          stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus preview-icon">
           <path d="M5 12h14" />
-          <path d="M12 5v14" /></svg
-        >Add Application
+          <path d="M12 5v14" />
+        </svg>Add Application
       </button>
     </div>
   </section>
@@ -59,18 +49,9 @@
     </div>
 
     <button class="filter">
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="#000000"
-        stroke-width="2.25"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        class="lucide lucide-sliders-horizontal preview-icon"
-      >
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000"
+        stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"
+        class="lucide lucide-sliders-horizontal preview-icon">
         <path d="M10 5H3" />
         <path d="M12 19H3" />
         <path d="M14 3v4" />
@@ -89,41 +70,59 @@
   <section class="end">
     <table>
       <thead>
-          <th><p>COMPANY & ROLE</p></th>
-          <th><p>STATUS</p></th>
-          <th><p>APPLIED</p></th>
-          <th><p>SALARY</p></th>
+        <th>
+          <p>COMPANY & ROLE</p>
+        </th>
+        <th>
+          <p>STATUS</p>
+        </th>
+        <th>
+          <p>APPLIED</p>
+        </th>
+        <th>
+          <p>SALARY</p>
+        </th>
         </tr>
       </thead>
       <tbody id="application-body">
-          <td>
-            <div class="company-cell">
-              <div class="logo" style="--logo-bg: #6366d1">Li</div>
-              <div class="job-info">
-                <h3 class="role">Senior Product Designer</h3>
-                <p class="company-details">Linear · San Francisco, CA</p>
-              </div>
+        <td>
+          <div class="company-cell">
+            <div class="logo" style="--logo-bg: #6366d1">Li</div>
+            <div class="job-info">
+              <h3 class="role">Senior Product Designer</h3>
+              <p class="company-details">Linear · San Francisco, CA</p>
             </div>
-          </td>
-          <td>
-            <span class="status status--offer">
-              <select name="status" id="status">
-                <option value="" disabled selected>Select Status</option>
-                <option value="applied">Applied</option>
-                <option value="screening">Screening</option>
-                <option value="interview">Interview</option>
-                <option value="offer">Offer</option>
-                <option value="rejected">Rejected</option>
-              </select>
-            </span>
-          </td>
-          <td><span class="date">May 20</span></td>
-          <td><span class="salary">$145k–$175k</span></td>
-          <td>
+          </div>
+        </td>
+        <td>
+          <span class="status status--offer">
+            <select name="status" id="status">
+              <option value="" disabled selected>Select Status</option>
+              <option value="applied">Applied</option>
+              <option value="screening">Screening</option>
+              <option value="interview">Interview</option>
+              <option value="offer">Offer</option>
+              <option value="rejected">Rejected</option>
+            </select>
+          </span>
+        </td>
+        <td><span class="date">May 20</span></td>
+        <td><span class="salary">$145k–$175k</span></td>
+        <td>
+          <div class="action-menu">
             <button class="more-options">
-             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-ellipsis preview-icon"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="#000000" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"
+                class="lucide lucide-ellipsis preview-icon">
+                <circle cx="12" cy="12" r="1" />
+                <circle cx="19" cy="12" r="1" />
+                <circle cx="5" cy="12" r="1" />
+              </svg>
             </button>
-          </td>
+            </div>
+          </div>
+          </div>
+        </td>
         </tr>
 
       </tbody>
