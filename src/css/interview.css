@@ -217,6 +217,7 @@
   font-weight: 500;
   color: var(--text-primary);
   text-overflow: ellipsis;
+  text-transform: capitalize;
   white-space: nowrap;
 }
 

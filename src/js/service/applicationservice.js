@@ -20,9 +20,17 @@ export function DeleteRow(id) {
 export function addinterview(data) {
     Interview.push({
         id:Date.now,
+        status:"upcoming",
         ...data
         })
         SavedInterview()
+}
+
+export function Updateinterview(id) {
+    Interview = Interview.map((val)=>(
+        val.id === id ? {...val, status:"completed"} : val
+    ))
+    SavedInterview()
 }
 
 export function addApplication(data) {

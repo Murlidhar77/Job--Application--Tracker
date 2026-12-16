@@ -1,5 +1,5 @@
-import { addinterview } from "../../service/applicationservice";
-
+import { addinterview } from "../../service/applicationservice.js";
+import { RenderInterview } from "../../pages/interview.js";
 export function initInterviewForm() {
   const form = document.getElementById("applicationForm");
   const cancelbtn = document.getElementById("closeModalBtn");
@@ -27,11 +27,12 @@ export function initInterviewForm() {
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     const values = Createdata(form);
-    addinterview(values);
+    addinterview(values)
     console.log(values)
     form.reset();
     document.getElementById("modal-container").innerHTML = "";
+    RenderInterview()
   });
 }
 
-fomr;
+
