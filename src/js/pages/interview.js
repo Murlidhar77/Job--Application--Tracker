@@ -19,6 +19,13 @@ document.addEventListener("click", function (e) {
 export function RenderInterview() {
   let tablebody = document.querySelector(".upcoming");
   let secondbody = document.querySelector(".completed");
+  tablebody
+    .querySelectorAll(".event-bar, .empty-state")
+    .forEach((card) => card.remove());
+
+  secondbody
+    .querySelectorAll(".event-bar, .empty-state")
+    .forEach((card) => card.remove());
   const interview = getInterview();
   let countdiv = document.querySelector("#count");
   countdiv.textContent = interview.length;
@@ -35,7 +42,7 @@ export function RenderInterview() {
     const timevalue = element.time;
     const [hour, minutes] = timevalue.split(":");
 
-    const period = hour >= 12 ? "AM" : "PM";
+    const period = hour >= 12 ? "PM" : "AM";
     const hour12 = hour % 12 || 12;
 
     const date = new Date(element.dateApplied);
@@ -45,53 +52,59 @@ export function RenderInterview() {
       month: "short",
     });
     const day = date.getDate();
-    divrow.classList.add("event-bar");
+    divrow.className = `event-bar ${
+      element.status === "completed" ? "event-bar--completed" : ""
+    }`;
+
     divrow.innerHTML = `
-    <div class="event-bar">
-     <div class="event-left">
-            <div class="date-box">
-              <span class="date-day">${day}</span>
-              <span class="date-month">${month}</span>
-            </div>
+    <div class="event-left">
+        <div class="date-box">
+            <span class="date-day">${day}</span>
+            <span class="date-month">${month}</span>
+        </div>
 
-            <div class="event-logo">${startletter}</div>
+        <div class="event-logo">${startletter}</div>
 
-            <div class="event-info">
-              <span class="event-type">${element.Round}</span>
-              <h3 class="event-title">${element.company} · ${element.role}</h3>
+        <div class="event-info">
+            <span class="event-type">${element.Round}</span>
 
-              <div class="event-meta">
+            <h3 class="event-title">
+                ${element.company} · ${element.role}
+            </h3>
+
+            <div class="event-meta">
                 <span class="meta-item">
-                  <i data-lucide="clock"></i>
-                  <span>${hour12}:${minutes} ${period}</span>
+                    <i data-lucide="clock"></i>
+                    <span>${hour12}:${minutes} ${period}</span>
                 </span>
+
                 <span class="meta-dot"></span>
+
                 <span class="meta-item">
-                  <i data-lucide="users"></i>
-                  <span>With - ${element.person}</span>
+                    <i data-lucide="users"></i>
+                    <span>With - ${element.person}</span>
                 </span>
-              </div>
             </div>
-          </div>
+        </div>
+    </div>
 
-          <div class="event-actions">
+    <div class="event-actions">
+        ${
+          element.status !== "completed"
+            ? `
             <button class="btn btn-outline">Prepare</button>
-            ${
-              element.status !== "completed"
-                ? `
-              <button class="btn btn-primary mark-done-btn">
-                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check preview-icon"><path d="M20 6 9 17l-5-5"/></svg>
-                <span>Mark done</span>
-              </button>
-            `
-                : `
-              <span class="completed-label">Completed</span>
-            `
-            }
-          </div>
-          </div>
-    `;
 
+            <button class="btn btn-primary mark-done-btn">
+                <i data-lucide="check"></i>
+                <span>Mark done</span>
+            </button>
+            `
+            : `
+            <span class="completed-label">Completed</span>
+            `
+        }
+    </div>
+`;
     const donebtn = divrow.querySelector(".mark-done-btn");
     if (donebtn) {
       donebtn.addEventListener("click", function () {

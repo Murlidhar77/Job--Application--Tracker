@@ -1,376 +1,490 @@
+
 .interview {
-  min-height: 100%;
-  padding: 32px 38px;
-  font-family: "Manrope", sans-serif;
-  background-color: var(--color-neutral-50);
-  color: var(--text-primary);
+    min-height: 100%;
+    padding: 28px 32px;
+    font-family: "Manrope", sans-serif;
+    background: var(--color-neutral-50);
+    color: var(--text-primary);
+    overflow-y: auto;
 }
 
 .interview *,
 .interview *::before,
 .interview *::after {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 
 .top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 32px;
 }
 
 .top .left h1 {
-  margin: 0;
-  font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  color: var(--text-primary);
+    margin: 0;
+    font-size: 24px;
+    font-weight: 750;
+    letter-spacing: -0.6px;
+    color: var(--text-primary);
 }
 
 .top .left p {
-  margin: 6px 0 0;
-  font-size: 0.8125rem;
-  color: var(--text-secondary);
+    margin: 7px 0 0;
+    font-size: 13px;
+    color: var(--text-secondary);
 }
 
-.add-application-btn{
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 18px;
-  border: none;
-  border-radius: 10px;
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition:
-    background 0.15s ease,
-    box-shadow 0.15s ease;
+.add-application-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 9px;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: 0.2s ease;
 }
 
 .add-application-btn:hover {
-  background: var(--color-primary-hover);
+    background: var(--color-primary-hover);
+    transform: translateY(-1px);
 }
 
-.add-application-btn:focus-visible,
-.btn:focus-visible {
-  outline: 2px solid var(--color-primary-300);
-  outline-offset: 2px;
-}
+/* ==============================
+   INTERVIEW SLOTS
+================================ */
 
-/* ============ Slots wrapper ============ */
 .interview-solts {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-  width: 100%;
-  margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    width: 100%;
+    margin-top: 10px;
 }
 
 .upcoming,
 .completed {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
 }
 
-/* ============ Section headers ============ */
+/* ==============================
+   SECTION HEADERS
+================================ */
+
 .upcoming-header,
 .completed-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 4px;
 }
 
 .upcoming-title,
 .completed-title {
-  margin: 0;
-  font-size: 0.9375rem;
-  font-weight: 700;
-  color: var(--text-primary);
+    margin: 0;
+    font-size: 16px;
+    font-weight: 750;
+    color: var(--text-primary);
 }
 
 .upcoming-count,
 .completed-count {
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: var(--color-neutral-200);
-  color: var(--text-secondary);
-  font-size: 0.625rem;
-  font-weight: 500;
-  line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 23px;
+    padding: 4px 9px;
+    border-radius: 20px;
+    background: var(--color-neutral-200);
+    color: var(--text-secondary);
+    font-size: 10px;
+    font-weight: 650;
 }
 
-/* ============ Event card ============ */
+/* ==============================
+   EVENT CARD
+================================ */
+
 .event-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 16px 16px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-default);
-  border-radius: 12px;
-  transition:
-    border-color 0.15s ease,
-    box-shadow 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 88px;
+    padding: 16px 20px;
+    gap: 20px;
+
+    background: var(--bg-card);
+    border: 1px solid var(--border-default);
+    border-radius: 13px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
 }
 
 .event-bar:hover {
-  border-color: var(--border-strong);
-  box-shadow: 0 1px 2px var(--chart-area-from);
+    border-color: var(--color-primary-200);
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.06);
 }
+
+/* ==============================
+   LEFT CONTENT
+================================ */
 
 .event-left {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+    flex: 1;
 }
 
-/* ---- Date box ---- */
+/* ==============================
+   DATE BOX
+================================ */
+
 .date-box {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--color-primary-200);
-  border-radius: 10px;
-  background: var(--color-primary-50);
-  line-height: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+
+    border: 1px solid var(--color-primary-200);
+    border-radius: 11px;
+
+    background: var(--color-primary-50);
+    line-height: 1;
 }
 
 .date-day {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--color-primary-700);
+    font-size: 17px;
+    font-weight: 750;
+    color: var(--color-primary-700);
 }
 
 .date-month {
-  margin-top: 4px;
-  font-size: 0.625rem;
-  font-weight: 600;
-  color: var(--color-primary-700);
+    margin-top: 4px;
+    font-size: 10px;
+    font-weight: 650;
+    color: var(--color-primary-700);
 }
 
-/* ---- Company logo ---- */
+/* ==============================
+   COMPANY LOGO
+================================ */
+
 .event-logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  background: var(--brand-linear);
-  color: var(--color-on-primary);
-  font-size: 0.625rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+
+    border-radius: 10px;
+    background: var(--brand-linear);
+    color: white;
+
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 0.3px;
 }
 
 .event-logo--linear {
-  background: var(--brand-linear);
-}
-.event-logo--stripe {
-  background: var(--brand-stripe);
-}
-.event-logo--notion {
-  background: var(--brand-notion);
-}
-.event-logo--airbnb {
-  background: var(--brand-airbnb);
-}
-.event-logo--figma {
-  background: var(--brand-figma);
+    background: var(--brand-linear);
 }
 
-/* ---- Info ---- */
+.event-logo--stripe {
+    background: var(--brand-stripe);
+}
+
+.event-logo--notion {
+    background: var(--brand-notion);
+}
+
+.event-logo--airbnb {
+    background: var(--brand-airbnb);
+}
+
+.event-logo--figma {
+    background: var(--brand-figma);
+}
+
+/* ==============================
+   EVENT INFORMATION
+================================ */
+
 .event-info {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
 }
 
 .event-type {
-  font-size: 0.5625rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-primary-600);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+
+    color: var(--color-primary-600);
 }
 
 .event-title {
-  margin: 0;
-  overflow: hidden;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--text-primary);
-  text-overflow: ellipsis;
-  text-transform: capitalize;
-  white-space: nowrap;
+    margin: 0;
+
+    font-size: 14px;
+    font-weight: 550;
+    line-height: 1.4;
+
+    color: var(--text-primary);
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .event-meta {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 2px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 2px;
 }
 
 .meta-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 0.625rem;
-  color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    font-size: 11px;
+    color: var(--text-muted);
 }
 
 .meta-item i,
 .meta-item svg {
-  width: 12px;
-  height: 12px;
-  stroke-width: 2;
+    width: 13px;
+    height: 13px;
+    stroke-width: 2;
 }
 
 .meta-dot {
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: var(--color-neutral-300);
+    width: 4px;
+    height: 4px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--color-neutral-300);
 }
 
-/* ============ Buttons ============ */
+/* ==============================
+   EVENT ACTIONS
+================================ */
+
 .event-actions {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-  gap: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-shrink: 0;
 }
 
 .btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: 38px;
-  padding: 0 18px;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    background 0.15s ease,
-    border-color 0.15s ease,
-    color 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    min-height: 36px;
+    padding: 0 15px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 650;
+
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition: 0.2s ease;
 }
 
 .btn i,
 .btn svg {
-  width: 15px;
-  height: 15px;
-  stroke-width: 2.25;
+    width: 15px;
+    height: 15px;
+    stroke-width: 2.2;
 }
 
 .btn-outline {
-  background: var(--bg-card);
-  border-color: var(--border-default);
-  color: var(--text-secondary);
+    background: var(--bg-card);
+    border-color: var(--border-default);
+    color: var(--text-secondary);
 }
 
 .btn-outline:hover {
-  background: var(--bg-hover);
-  border-color: var(--border-strong);
-  color: var(--text-primary);
+    background: var(--bg-hover);
+    border-color: var(--color-primary-300);
+    color: var(--color-primary-700);
 }
 
 .btn-primary {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+    background: var(--color-primary);
+    color: white;
 }
 
 .btn-primary:hover {
-  background: var(--color-primary-hover);
+    background: var(--color-primary-hover);
+    transform: translateY(-1px);
 }
 
-.btn-ghost {
-  background: var(--bg-card);
-  border-color: var(--border-default);
-  color: var(--text-muted);
-  font-weight: 500;
-}
+/* ==============================
+   COMPLETED INTERVIEW
+================================ */
 
-.btn-ghost:hover {
-  background: var(--bg-hover);
-  color: var(--text-secondary);
-}
-
-/* ============ Completed state ============ */
 .event-bar--completed {
-  background: color-mix(in srgb, var(--stage-offer-bg) 18%, var(--bg-card));
-  border-color: var(--border-subtle);
+    background: var(--bg-card);
+    border-color: var(--border-subtle);
 }
 
-.event-bar--completed .date-box {
-  opacity: 0.75;
-}
-
-.event-bar--completed .event-logo {
-  opacity: 0.7;
+.event-bar--completed:hover {
+    border-color: var(--border-strong);
 }
 
 .event-bar--completed .event-title {
-  color: var(--text-secondary);
+    color: var(--text-secondary);
 }
 
-.event-bar--completed .event-type {
-  color: var(--color-primary-400);
+.event-bar--completed .event-logo {
+    opacity: 0.8;
 }
 
-.status-pill {
-  margin-left: 8px;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: var(--stage-offer-bg);
-  color: var(--stage-offer-text);
-  font-size: 0.5625rem;
-  font-weight: 500;
-  letter-spacing: 0;
-  text-transform: none;
+.completed-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 7px 13px;
+    border-radius: 20px;
+
+    background: var(--stage-offer-bg);
+    color: var(--stage-offer-text);
+
+    font-size: 11px;
+    font-weight: 650;
 }
 
-/* ============ Responsive ============ */
-@media (max-width: 720px) {
-  .interview {
-    padding: 20px 16px;
-  }
+/* ==============================
+   EMPTY STATE
+================================ */
 
-  .top {
-    gap: 16px;
-  }
+.empty-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-  .event-bar {
-    flex-direction: column;
-    align-items: stretch;
-  }
+    min-height: 130px;
+    width: 100%;
 
-  .event-actions {
-    justify-content: flex-end;
-  }
+    border: 1px dashed var(--border-default);
+    border-radius: 12px;
 
-  .event-title {
-    white-space: normal;
-  }
+    background: var(--bg-card);
+}
+
+.empty-state p {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* ==============================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 768px) {
+
+    .interview {
+        padding: 20px 16px;
+    }
+
+    .top {
+        align-items: flex-start;
+    }
+
+    .event-bar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+        padding: 16px;
+    }
+
+    .event-left {
+        width: 100%;
+    }
+
+    .event-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .event-title {
+        white-space: normal;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .top {
+        flex-direction: column;
+    }
+
+    .event-left {
+        gap: 10px;
+    }
+
+    .date-box {
+        width: 42px;
+        height: 44px;
+    }
+
+    .event-logo {
+        width: 35px;
+        height: 35px;
+    }
+
+    .event-meta {
+        gap: 6px;
+    }
+
+    .event-actions {
+        justify-content: flex-start;
+    }
+
+    .btn {
+        padding: 0 12px;
+    }
 }
