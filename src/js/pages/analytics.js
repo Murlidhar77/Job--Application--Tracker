@@ -51,7 +51,6 @@ function Createdata() {
   recentapplication.textContent = lastmonthapplication.length;
 }
 
-Createdata();
 export function CreateGraph() {
   let monthapplication = application.reduce(function (acc, value) {
     let date = new Date(value.dateApplied);
@@ -86,72 +85,74 @@ export function CreateGraph() {
 
   return [data, categories];
 }
-const [data, categories] = CreateGraph();
+export function RenderBarChart() {
+  const [data, categories] = CreateGraph();
 
-const options = {
-  series: [
-    {
-      name: "Applications",
-      data: data,
-    },
-  ],
+  const options = {
+    series: [
+      {
+        name: "Applications",
+        data: data,
+      },
+    ],
 
-  chart: {
-    type: "bar",
-    height: 350,
-    background: "transparent",
-    toolbar: {
-      show: false,
-    },
-  },
-
-  plotOptions: {
-    bar: {
-      horizontal: false,
-      columnWidth: "40%",
-      borderRadius: 5,
-    },
-  },
-
-  dataLabels: {
-    enabled: false,
-  },
-
-  xaxis: {
-    categories: categories,
-    labels: {
-      style: {
-        colors: "#A1A1AA",
+    chart: {
+      type: "bar",
+      height: 350,
+      background: "transparent",
+      toolbar: {
+        show: false,
       },
     },
-  },
 
-  yaxis: {
-    labels: {
-      style: {
-        colors: "#A1A1AA",
+    plotOptions: {
+      bar: {
+        horizontal: false,
+        columnWidth: "40%",
+        borderRadius: 5,
       },
     },
-  },
 
-  grid: {
-    borderColor: "#27272A",
-  },
+    dataLabels: {
+      enabled: false,
+    },
 
-  colors: ["#6366F1"],
+    xaxis: {
+      categories: categories,
+      labels: {
+        style: {
+          colors: "#A1A1AA",
+        },
+      },
+    },
 
-  theme: {
-    mode: "dark",
-  },
+    yaxis: {
+      labels: {
+        style: {
+          colors: "#A1A1AA",
+        },
+      },
+    },
 
-  tooltip: {
-    theme: "dark",
-  },
-};
+    grid: {
+      borderColor: "#27272A",
+    },
 
-const chart = new ApexCharts(document.querySelector("#chart"), options);
+    colors: ["#6366F1"],
 
-chart.render();
+    theme: {
+      mode: "dark",
+    },
+
+    tooltip: {
+      theme: "dark",
+    },
+  };
+
+  const chart = new ApexCharts(document.querySelector("#chart"), options);
+
+  chart.render();
+}
 
 function CreateSeconddata() {
   let statuses = ["rejected", "offer", "saved", "screening", "applied"];
@@ -180,13 +181,7 @@ function RenderChart() {
 
     labels: data.labels,
 
-    colors: [
-      "#EF4444",
-      "#22C55E",
-      "#71717A",
-      "#F97316",
-      "#3B82F6",
-    ],
+    colors: ["#EF4444", "#22C55E", "#71717A", "#F97316", "#3B82F6"],
 
     legend: {
       position: "bottom",
@@ -216,10 +211,7 @@ function RenderChart() {
               label: "Total Applications",
               color: "#A1A1AA",
               formatter: function (w) {
-                return w.globals.seriesTotals.reduce(
-                  (a, b) => a + b,
-                  0
-                );
+                return w.globals.seriesTotals.reduce((a, b) => a + b, 0);
               },
             },
           },
@@ -234,10 +226,22 @@ function RenderChart() {
 
   const chart = new ApexCharts(
     document.querySelector("#status-chart"),
-    options
+    options,
   );
 
   chart.render();
 }
 
-RenderChart();
+
+export function InitAnalytics() {
+  const barchart = document.querySelector("#chart");
+  const donutchart = document.querySelector("#status-chart");
+
+  if (!barchart || !donutchart) {
+    return;
+  }
+
+  Createdata();
+  RenderBarChart();
+  RenderChart();
+}

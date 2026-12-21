@@ -29,7 +29,6 @@ document.addEventListener("click", (e) => {
   dropdown.classList.toggle("hidden");
 });
 
- let tablebody = document.querySelector("#application-body");
 
 export function Renderdata(tablebody) {
   const applications = getApplications();
@@ -110,5 +109,4 @@ export function Renderdata(tablebody) {
     tablebody.appendChild(row);
   });
 }
-Renderdata(tablebody);
 
