@@ -19,7 +19,6 @@ const colors = [
 ];
 
 document.addEventListener("click", (e) => {
-
   const morebutton = e.target.closest(".more-options");
 
   if (!morebutton) return;
@@ -27,12 +26,11 @@ document.addEventListener("click", (e) => {
   const actionMenu = morebutton.closest(".action-menu");
   const dropdown = actionMenu.querySelector(".dropdown-menu");
 
-
   dropdown.classList.toggle("hidden");
-
 });
 
  let tablebody = document.querySelector("#application-body");
+
 export function Renderdata(tablebody) {
   const applications = getApplications();
   applications.forEach((element) => {
@@ -105,11 +103,12 @@ export function Renderdata(tablebody) {
   `;
     const randomcolors = colors[Math.floor(Math.random() * colors.length)];
     row.querySelector(".logo").style.backgroundColor = randomcolors;
-    row.querySelector(".delete-btn").addEventListener("click",function () {
-      DeleteRow(element.id)
-      row.remove()
-    })
+    row.querySelector(".delete-btn").addEventListener("click", function () {
+      DeleteRow(element.id);
+      row.remove();
+    });
     tablebody.appendChild(row);
   });
 }
 Renderdata(tablebody);
+
