@@ -1,5 +1,5 @@
 import { getApplications } from "../service/applicationservice.js";
-import ApexCharts from "apexcharts";
+import ApexCharts from "https://cdn.jsdelivr.net/npm/apexcharts@3.54.1/+esm";
 const application = getApplications();
 
 function Createdata() {
@@ -245,3 +245,4 @@ export function InitAnalytics() {
   RenderBarChart();
   RenderChart();
 }
+document.addEventListener("applications:changed", InitAnalytics);

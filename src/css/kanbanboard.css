@@ -67,30 +67,41 @@
   outline: 3px solid rgba(35, 71, 217, 0.4);
   outline-offset: 2px;
 }
-
-
 .section-kaban-board {
   display: flex;
   align-items: flex-start;
   justify-content: space-around;
   gap: 32px;
   overflow-x: auto;
-  padding-bottom: 12px;
+  padding: 10px 4px 20px;
 }
-
 
 .column {
   flex: 0 0 247px;
   width: 247px;
+  position: relative;
+  z-index: 1;
   min-height: 506px;
   padding: 11px;
   background: var(--color-neutral-200);
   border: 1px solid var(--border-default);
-  border-radius: var(--radius-lg);
+  border-radius: 10px;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  border-radius: 10px;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.column.hoverover {
+  z-index: 10;
+  transform: translateY(-10px);
+  background-color: #f0f9ff;
+  border: 1.5px solid #38bdf8;
+  box-shadow: 0 8px 20px rgba(56, 189, 248, 0.18);
 }
 
 .column.saved {
@@ -169,11 +180,49 @@
   height: 16px;
 }
 
+.add-kanban {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e5e7eb;
+  border-radius: 9px;
+  background: #f9fafb;
+  color: #6b7280;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.add-kanban svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 2;
+  transition: transform 0.2s ease;
+}
+
+.add-kanban:hover {
+  background: #f3f4f6;
+  border-color: #d1d5db;
+  color: #111827;
+}
+
+.add-kanban:active {
+  transform: scale(0.92);
+}
+
+.add-kanban:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+}
+
 /* ---------- card ---------- */
 .card {
   background: var(--bg-card);
   border: 1px solid var(--border-default);
-  border-radius: var(--radius-md);
+  border-radius: 10px;
   transition:
     border-color 0.15s ease,
     box-shadow 0.15s ease;
@@ -232,25 +281,42 @@
   font-size: 8px;
   color: var(--text-muted);
 }
-
 .menu-btn {
-  width: 22px;
-  height: 22px;
-  display: grid;
-  place-items: center;
-  padding: 0;
-  border: 0;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 9px;
   background: transparent;
-  color: var(--text-disabled);
-  border-radius: 5px;
+  color: #a1a1aa;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
 }
-.menu-btn:hover {
-  background: var(--bg-hover);
-  color: var(--text-muted);
-}
+
 .menu-btn svg {
-  width: 14px;
-  height: 14px;
+  width: 19px;
+  height: 19px;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  transition: transform 0.2s ease;
+}
+
+.menu-btn:hover {
+  background: #27272a;
+  border-color: #3f3f46;
+  color: #ffffff;
+}
+
+.menu-btn:active {
+  transform: scale(0.92);
+}
+
+.menu-btn:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
 }
 
 .card-body {

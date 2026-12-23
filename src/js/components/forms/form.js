@@ -34,5 +34,6 @@ export function initApplicationForm() {
     document.getElementById("modal-container").innerHTML = "";
     console.log(values);
     Renderdata()
+    document.dispatchEvent(new CustomEvent("applications:changed"));
   });
 }

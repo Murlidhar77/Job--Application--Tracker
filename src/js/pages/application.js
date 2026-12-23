@@ -106,7 +106,6 @@ export function Renderdata(tablebody) {
       DeleteRow(element.id);
       row.remove();
     });
-    tablebody.appendChild(row);
   });
 }
 

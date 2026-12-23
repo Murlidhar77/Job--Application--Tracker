@@ -27,6 +27,25 @@ export function addinterview(data) {
     SavedInterview();
 }
 
+
+export function UpdateApplicationStatus(id,newstatus){
+ applications = applications.map((item) => {
+    if (item.id === id) {
+      return {
+        ...item,
+        status: newstatus,
+      };
+    }
+
+    return item;
+  });
+
+  Saveapplication();
+
+}
+
+
+
 export function Updateinterview(id) {
     Interview = Interview.map((item) => {
         if (item.id === id) {

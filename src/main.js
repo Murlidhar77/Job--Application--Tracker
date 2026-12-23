@@ -1,6 +1,6 @@
 import { initApplicationForm } from "./js/components/forms/form.js";
 import { Renderdata } from "./js/pages/application.js";
-import { InitAnalytics } from "./js/pages/analytics.js";
+
 
 async function openApplicationForm() {
     const response = await fetch("/src/js/components/forms/form.html");
@@ -11,7 +11,6 @@ async function openApplicationForm() {
     let tablebody = document.querySelector("#application-body");
     Renderdata(tablebody)
     initApplicationForm()
-    initApplicationForm();
 }
 
 document.addEventListener("click", (e) => {
