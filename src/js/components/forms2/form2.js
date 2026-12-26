@@ -27,12 +27,16 @@ export function initInterviewForm() {
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     const values = Createdata(form);
-    addinterview(values)
-    console.log(values)
+    addinterview(values);
+
+    RenderInterview({
+      upcomingContainer: document.querySelector(".upcoming"),
+      completedContainer: document.querySelector(".completed"),
+      showCompleted: true,
+      countElement: document.querySelector(".interview-count"),
+    });
+    console.log(values);
     form.reset();
     document.getElementById("modal-container").innerHTML = "";
-    RenderInterview()
   });
 }
-
-

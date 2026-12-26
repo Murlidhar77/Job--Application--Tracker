@@ -24,19 +24,19 @@ export function RenderInterview({
 }) {
   const interview = getInterview();
 
-  // Update interview count
+
   if (countElement) {
     countElement.textContent = interview.length;
   }
 
-  // Clear containers
+  
   upcomingContainer.innerHTML = "";
 
   if (completedContainer) {
     completedContainer.innerHTML = "";
   }
 
-  // Separate upcoming and completed interviews
+  
   const upcoming = interview.filter(
     (element) => element.status !== "completed"
   );
@@ -45,7 +45,7 @@ export function RenderInterview({
     (element) => element.status === "completed"
   );
 
-  // Empty state
+ 
   if (upcoming.length === 0) {
     upcomingContainer.innerHTML = `
       <div class="empty-state">
@@ -54,7 +54,6 @@ export function RenderInterview({
     `;
   }
 
-  // Create interview card
   function renderCard(element) {
     const timevalue = element.time;
     const [hour, minutes] = timevalue.split(":");
@@ -100,14 +99,14 @@ export function RenderInterview({
 
           <div class="event-meta">
             <span class="meta-item">
-              <i data-lucide="clock"></i>
+             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#bfbfbf" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock preview-icon"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
               <span>${hour12}:${minutes} ${period}</span>
             </span>
 
             <span class="meta-dot"></span>
 
             <span class="meta-item">
-              <i data-lucide="users"></i>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#bfbfbf" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users preview-icon"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>
               <span>With - ${element.person}</span>
             </span>
           </div>
@@ -121,7 +120,7 @@ export function RenderInterview({
               <button class="btn btn-outline">Prepare</button>
 
               <button class="btn btn-primary mark-done-btn">
-                <i data-lucide="check"></i>
+               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#bfbfbf" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check preview-icon"><path d="M20 6 9 17l-5-5"/></svg>
                 <span>Mark done</span>
               </button>
             `
@@ -132,7 +131,7 @@ export function RenderInterview({
       </div>
     `;
 
-    // Mark interview as completed
+  
     const donebtn = divrow.querySelector(".mark-done-btn");
 
     if (donebtn) {
@@ -151,22 +150,19 @@ export function RenderInterview({
     return divrow;
   }
 
-  // Render upcoming interviews
+ 
   upcoming.forEach((element) => {
     upcomingContainer.appendChild(renderCard(element));
   });
 
-  // Render completed interviews when required
+ 
   if (showCompleted && completedContainer) {
     completed.forEach((element) => {
       completedContainer.appendChild(renderCard(element));
     });
   }
 
-  // Render Lucide icons
-  if (window.lucide) {
-    window.lucide.createIcons();
-  }
+ 
 }
 
 RenderInterview({
