@@ -1,40 +1,22 @@
 import { Renderdata } from "./application.js";
+import { RenderInterview } from "./interview.js";
 import { getApplications } from "../service/applicationservice.js";
 
-let tablebody = document.querySelector("#table-body-one");
+const applications = getApplications();
 
-const application = getApplications();
+const countByStatus = (status) =>
+  applications.filter((app) => app.status === status).length;
 
-let totaldiv = document.querySelector("#total-app");
-totaldiv.textContent = application.length;
+document.querySelector("#total-app").textContent = applications.length;
+document.querySelector("#active-app").textContent = applications.filter(
+  (app) => app.status !== "rejected" && app.status !== "saved"
+).length;
+document.querySelector("#offer-app").textContent = countByStatus("offer");
+document.querySelector("#interview-app").textContent = countByStatus("interview");
 
-let activediv = document.querySelector("#active-app");
-activediv.textContent = Countactive();
+Renderdata(document.querySelector("#table-body-one"));
 
-let offerdiv = document.querySelector("#offer-app")
-offerdiv.textContent=(Countindi("offer"))
-
-
-let interviewdiv = document.querySelector("#interview-app")
-interviewdiv.textContent=(Countindi("interview"))
-
-function Countindi(string) {
-    const application = getApplications()
-    let count = 0;
-    application.forEach(element => {
-        if (element.status===string) {
-            count++
-        }
-    });
-    return count
-}
-
-function Countactive() {
-  const application = getApplications();
-  const filtereapplication = application.filter((val) => {
-    return val.status !== "rejected" && val.status !== "saved";
-  });
-  return filtereapplication.length;
-}
-
-Renderdata(tablebody);
+RenderInterview({
+  upcomingContainer: document.querySelector("#table-body-two"),
+  showCompleted: false,
+});

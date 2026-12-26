@@ -32,7 +32,7 @@ document.addEventListener("click", (e) => {
 
 });
 
- let tablebody = document.querySelector("#application-body");
+ 
 export function Renderdata(tablebody) {
   const applications = getApplications();
   applications.forEach((element) => {
@@ -112,4 +112,3 @@ export function Renderdata(tablebody) {
     tablebody.appendChild(row);
   });
 }
-Renderdata(tablebody);
