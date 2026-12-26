@@ -24,28 +24,24 @@ export function RenderInterview({
 }) {
   const interview = getInterview();
 
-
   if (countElement) {
     countElement.textContent = interview.length;
   }
 
-  
   upcomingContainer.innerHTML = "";
 
   if (completedContainer) {
     completedContainer.innerHTML = "";
   }
 
-  
   const upcoming = interview.filter(
-    (element) => element.status !== "completed"
+    (element) => element.status !== "completed",
   );
 
   const completed = interview.filter(
-    (element) => element.status === "completed"
+    (element) => element.status === "completed",
   );
 
- 
   if (upcoming.length === 0) {
     upcomingContainer.innerHTML = `
       <div class="empty-state">
@@ -63,9 +59,7 @@ export function RenderInterview({
 
     const date = new Date(element.dateApplied);
 
-    const startletter = element.company
-      .slice(0, 2)
-      .toUpperCase();
+    const startletter = element.company.slice(0, 2).toUpperCase();
 
     const month = date.toLocaleString("en-US", {
       month: "short",
@@ -76,9 +70,7 @@ export function RenderInterview({
     const divrow = document.createElement("div");
 
     divrow.className = `event-bar ${
-      element.status === "completed"
-        ? "event-bar--completed"
-        : ""
+      element.status === "completed" ? "event-bar--completed" : ""
     }`;
 
     divrow.innerHTML = `
@@ -131,7 +123,6 @@ export function RenderInterview({
       </div>
     `;
 
-  
     const donebtn = divrow.querySelector(".mark-done-btn");
 
     if (donebtn) {
@@ -150,24 +141,25 @@ export function RenderInterview({
     return divrow;
   }
 
- 
   upcoming.forEach((element) => {
     upcomingContainer.appendChild(renderCard(element));
   });
 
- 
   if (showCompleted && completedContainer) {
     completed.forEach((element) => {
       completedContainer.appendChild(renderCard(element));
     });
   }
-
- 
 }
 
-RenderInterview({
-  upcomingContainer: document.querySelector(".upcoming"),
-  completedContainer: document.querySelector(".completed"),
-  showCompleted: true,
-  countElement: document.querySelector("#count"),
-});
+let upcomingContainer = document.querySelector(".upcoming");
+
+const completedContainer = document.querySelector(".completed");
+
+if (upcomingContainer) {
+  RenderInterview({
+    upcomingContainer,
+    completedContainer,
+    countElement: document.querySelector("#count"),
+  });
+}
