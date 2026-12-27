@@ -108,7 +108,7 @@ const options = {
   plotOptions: {
     bar: {
       horizontal: false,
-      columnWidth: "40%",
+      columnWidth: "30%",
       borderRadius: 5,
     },
   },
@@ -135,10 +135,10 @@ const options = {
   },
 
   grid: {
-    borderColor: "#27272A",
+    borderColor: "#959598",
   },
 
-  colors: ["#6366F1"],
+  colors: ["#2563EB"],
 
   theme: {
     mode: "dark",
@@ -182,10 +182,10 @@ function RenderChart() {
 
     colors: [
       "#EF4444",
-      "#22C55E",
-      "#71717A",
-      "#F97316",
-      "#3B82F6",
+      "#10B981",
+      "#CBD5E1",
+      "#F59E0B",
+      "#60A5FA",
     ],
 
     legend: {
@@ -199,11 +199,6 @@ function RenderChart() {
       enabled: true,
     },
 
-    stroke: {
-      show: true,
-      colors: ["#18181B"],
-      width: 3,
-    },
 
     plotOptions: {
       pie: {
