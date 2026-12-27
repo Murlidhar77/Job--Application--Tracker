@@ -29,7 +29,6 @@ document.addEventListener("click", (e) => {
   dropdown.classList.toggle("hidden");
 });
 
- 
 export function Renderdata(tablebody) {
   const applications = getApplications();
   applications.forEach((element) => {

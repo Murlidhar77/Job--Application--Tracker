@@ -1,7 +1,7 @@
+# Dependencies
 node_modules/
 
 # not visible in your screenshot, but good to include
 .env
 .DS_Store
 Thumbs.db
-*.log
