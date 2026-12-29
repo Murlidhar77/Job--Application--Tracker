@@ -1,6 +1,14 @@
+
 import { getApplications } from "../service/applicationservice.js";
-import ApexCharts from "apexcharts";
-const application = getApplications();
+import ApexCharts from "https://cdn.jsdelivr.net/npm/apexcharts@3.54.1/+esm";
+
+let application = [];
+let barChartInstance = null;
+let donutChartInstance = null;
+
+function RefreshApplications() {
+  application = getApplications() || [];
+}
 
 function Createdata() {
   function Finddata(elements) {
@@ -8,156 +16,182 @@ function Createdata() {
       elements = [elements];
     }
 
-    let amount = application.reduce(function (acc, value) {
-      if (elements.includes(value.status)) {
-        acc++;
-      }
-      return acc;
-    }, 0);
+    const amount = application.filter((value) =>
+      elements.includes(value.status)
+    ).length;
 
-    let total = application.length;
-    const percentage = total > 0 ? Math.floor((amount / total) * 100) : 0;
-    return percentage;
+    const total = application.length;
+
+    return total > 0 ? Math.floor((amount / total) * 100) : 0;
   }
 
-  let respercentage = Finddata(["interview", "screening", "offer", "rejected"]);
-  let interviewpercentage = Finddata("interview");
-  let offerpercentage = Finddata("offer");
+  const respercentage = Finddata([
+    "interview",
+    "screening",
+    "offer",
+    "rejected",
+  ]);
+
+  const interviewpercentage = Finddata("interview");
+  const offerpercentage = Finddata("offer");
 
   const todaydate = new Date();
 
   const lastmonth = new Date(
     todaydate.getFullYear(),
     todaydate.getMonth() - 1,
-    1,
+    1
   );
 
   const lastmonthapplication = application.filter((value) => {
     const applieddate = new Date(value.dateApplied);
+
     return (
+      !isNaN(applieddate.getTime()) &&
       applieddate.getMonth() === lastmonth.getMonth() &&
       applieddate.getFullYear() === lastmonth.getFullYear()
     );
   });
 
-  let responsediv = document.querySelector("#stat-value-res");
-  let interviewdiv = document.querySelector("#stat-value-interview");
-  let offerdiv = document.querySelector("#stat-value-offer");
-  let recentapplication = document.querySelector("#stat-value-avg");
+  document.querySelector("#stat-value-res").textContent =
+    `${respercentage}%`;
 
-  responsediv.textContent = `${respercentage}%`;
-  interviewdiv.textContent = `${interviewpercentage}%`;
-  offerdiv.textContent = `${offerpercentage}%`;
-  recentapplication.textContent = lastmonthapplication.length;
+  document.querySelector("#stat-value-interview").textContent =
+    `${interviewpercentage}%`;
+
+  document.querySelector("#stat-value-offer").textContent =
+    `${offerpercentage}%`;
+
+  document.querySelector("#stat-value-avg").textContent =
+    lastmonthapplication.length;
 }
 
-Createdata();
-export function CreateGraph() {
-  let monthapplication = application.reduce(function (acc, value) {
-    let date = new Date(value.dateApplied);
+export function CreateGraph(application) {
+  const monthapplication = application.reduce((acc, value) => {
+    const date = new Date(value.dateApplied);
 
     if (isNaN(date.getTime())) return acc;
 
-    let month = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(
-      2,
-      "0",
-    )}`;
+    const month = `${date.getFullYear()}-${String(
+      date.getMonth() + 1
+    ).padStart(2, "0")}`;
 
     acc[month] = (acc[month] || 0) + 1;
 
     return acc;
   }, {});
 
-  let sortedMonths = Object.keys(monthapplication).sort();
+  const sortedMonths = Object.keys(monthapplication).sort();
 
-  let data = sortedMonths.map((month) => monthapplication[month]);
+  const data = sortedMonths.map(
+    (month) => monthapplication[month]
+  );
 
-  let categories = sortedMonths.map((month) => {
-    let [year, monthNumber] = month.split("-");
+  const categories = sortedMonths.map((month) => {
+    const [year, monthNumber] = month.split("-");
 
-    return new Date(Number(year), Number(monthNumber) - 1).toLocaleString(
-      "en-US",
-      {
-        month: "short",
-        year: "numeric",
-      },
-    );
+    return new Date(
+      Number(year),
+      Number(monthNumber) - 1
+    ).toLocaleString("en-US", {
+      month: "short",
+      year: "numeric",
+    });
   });
 
   return [data, categories];
 }
-const [data, categories] = CreateGraph();
 
-const options = {
-  series: [
-    {
-      name: "Applications",
-      data: data,
-    },
-  ],
+export function RenderBarChart() {
+  const [data, categories] = CreateGraph();
 
-  chart: {
-    type: "bar",
-    height: 350,
-    background: "transparent",
-    toolbar: {
-      show: false,
-    },
-  },
+  const element = document.querySelector("#chart");
 
-  plotOptions: {
-    bar: {
-      horizontal: false,
-      columnWidth: "30%",
-      borderRadius: 5,
-    },
-  },
+  if (!element) return;
 
-  dataLabels: {
-    enabled: false,
-  },
+  if (barChartInstance) {
+    barChartInstance.destroy();
+  }
 
-  xaxis: {
-    categories: categories,
-    labels: {
-      style: {
-        colors: "#A1A1AA",
+  const options = {
+    series: [
+      {
+        name: "Applications",
+        data: data,
+      },
+    ],
+
+    chart: {
+      type: "bar",
+      height: 350,
+      background: "transparent",
+      toolbar: {
+        show: false,
       },
     },
-  },
 
-  yaxis: {
-    labels: {
-      style: {
-        colors: "#A1A1AA",
+    plotOptions: {
+      bar: {
+        horizontal: false,
+        columnWidth: "40%",
+        borderRadius: 5,
       },
     },
-  },
 
-  grid: {
-    borderColor: "#959598",
-  },
+    dataLabels: {
+      enabled: false,
+    },
 
-  colors: ["#2563EB"],
+    xaxis: {
+      categories: categories,
+      labels: {
+        style: {
+          colors: "#A1A1AA",
+        },
+      },
+    },
 
-  theme: {
-    mode: "dark",
-  },
+    yaxis: {
+      labels: {
+        style: {
+          colors: "#A1A1AA",
+        },
+      },
+    },
 
-  tooltip: {
-    theme: "dark",
-  },
-};
+    grid: {
+      borderColor: "#27272A",
+    },
 
-const chart = new ApexCharts(document.querySelector("#chart"), options);
+    colors: ["#6366F1"],
 
-chart.render();
+    theme: {
+      mode: "dark",
+    },
+
+    tooltip: {
+      theme: "dark",
+    },
+  };
+
+  barChartInstance = new ApexCharts(element, options);
+
+  barChartInstance.render();
+}
 
 function CreateSeconddata() {
-  let statuses = ["rejected", "offer", "saved", "screening", "applied"];
+  const statuses = [
+    "rejected",
+    "offer",
+    "saved",
+    "screening",
+    "applied",
+  ];
 
   const counts = statuses.map((status) => {
-    return application.filter((app) => app.status === status).length;
+    return application.filter(
+      (app) => app.status === status
+    ).length;
   });
 
   return {
@@ -168,6 +202,14 @@ function CreateSeconddata() {
 
 function RenderChart() {
   const data = CreateSeconddata();
+
+  const element = document.querySelector("#status-chart");
+
+  if (!element) return;
+
+  if (donutChartInstance) {
+    donutChartInstance.destroy();
+  }
 
   const options = {
     chart: {
@@ -199,7 +241,6 @@ function RenderChart() {
       enabled: true,
     },
 
-
     plotOptions: {
       pie: {
         donut: {
@@ -225,14 +266,28 @@ function RenderChart() {
     theme: {
       mode: "dark",
     },
+
+    tooltip: {
+      theme: "dark",
+    },
   };
 
-  const chart = new ApexCharts(
-    document.querySelector("#status-chart"),
-    options
-  );
+  donutChartInstance = new ApexCharts(element, options);
 
-  chart.render();
+  donutChartInstance.render();
 }
 
-RenderChart();
+export function InitAnalytics() {
+  const barchart = document.querySelector("#chart");
+  const donutchart = document.querySelector("#status-chart");
+
+  if (!barchart || !donutchart) return;
+
+  RefreshApplications();
+
+  Createdata();
+  RenderBarChart();
+  RenderChart();
+}
+
+document.addEventListener("applications:changed", InitAnalytics);
