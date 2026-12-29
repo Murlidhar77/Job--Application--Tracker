@@ -1,7 +1,13 @@
 # Dependencies
 node_modules/
 
-# not visible in your screenshot, but good to include
+# Build files
+dist/
+
+# Environment variables
 .env
+.env.*
+
+# OS files
 .DS_Store
 Thumbs.db

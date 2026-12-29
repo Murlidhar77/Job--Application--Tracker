@@ -66,7 +66,7 @@ function Createdata() {
     lastmonthapplication.length;
 }
 
-export function CreateGraph() {
+export function CreateGraph(application) {
   const monthapplication = application.reduce((acc, value) => {
     const date = new Date(value.dateApplied);
 
