@@ -1,4 +1,3 @@
-
 import { getApplications } from "../service/applicationservice.js";
 import ApexCharts from "https://cdn.jsdelivr.net/npm/apexcharts@3.54.1/+esm";
 
@@ -17,7 +16,7 @@ function Createdata() {
     }
 
     const amount = application.filter((value) =>
-      elements.includes(value.status)
+      elements.includes(value.status),
     ).length;
 
     const total = application.length;
@@ -40,7 +39,7 @@ function Createdata() {
   const lastmonth = new Date(
     todaydate.getFullYear(),
     todaydate.getMonth() - 1,
-    1
+    1,
   );
 
   const lastmonthapplication = application.filter((value) => {
@@ -53,8 +52,7 @@ function Createdata() {
     );
   });
 
-  document.querySelector("#stat-value-res").textContent =
-    `${respercentage}%`;
+  document.querySelector("#stat-value-res").textContent = `${respercentage}%`;
 
   document.querySelector("#stat-value-interview").textContent =
     `${interviewpercentage}%`;
@@ -72,9 +70,10 @@ export function CreateGraph(application) {
 
     if (isNaN(date.getTime())) return acc;
 
-    const month = `${date.getFullYear()}-${String(
-      date.getMonth() + 1
-    ).padStart(2, "0")}`;
+    const month = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(
+      2,
+      "0",
+    )}`;
 
     acc[month] = (acc[month] || 0) + 1;
 
@@ -83,27 +82,25 @@ export function CreateGraph(application) {
 
   const sortedMonths = Object.keys(monthapplication).sort();
 
-  const data = sortedMonths.map(
-    (month) => monthapplication[month]
-  );
+  const data = sortedMonths.map((month) => monthapplication[month]);
 
   const categories = sortedMonths.map((month) => {
     const [year, monthNumber] = month.split("-");
 
-    return new Date(
-      Number(year),
-      Number(monthNumber) - 1
-    ).toLocaleString("en-US", {
-      month: "short",
-      year: "numeric",
-    });
+    return new Date(Number(year), Number(monthNumber) - 1).toLocaleString(
+      "en-US",
+      {
+        month: "short",
+        year: "numeric",
+      },
+    );
   });
 
   return [data, categories];
 }
 
 export function RenderBarChart() {
-  const [data, categories] = CreateGraph();
+  const [data, categories] = CreateGraph(application);
 
   const element = document.querySelector("#chart");
 
@@ -152,11 +149,13 @@ export function RenderBarChart() {
     },
 
     yaxis: {
-      labels: {
-        style: {
-          colors: "#A1A1AA",
-        },
-      },
+      min: 0,
+      forceNiceScale: true,
+      labels: { formatter: (v) => Math.round(v)
+        ,style:{
+          color:"#a0a6af"
+        }
+       },
     },
 
     grid: {
@@ -180,18 +179,10 @@ export function RenderBarChart() {
 }
 
 function CreateSeconddata() {
-  const statuses = [
-    "rejected",
-    "offer",
-    "saved",
-    "screening",
-    "applied",
-  ];
+  const statuses = ["rejected", "offer", "saved", "screening", "applied"];
 
   const counts = statuses.map((status) => {
-    return application.filter(
-      (app) => app.status === status
-    ).length;
+    return application.filter((app) => app.status === status).length;
   });
 
   return {
@@ -222,13 +213,7 @@ function RenderChart() {
 
     labels: data.labels,
 
-    colors: [
-      "#EF4444",
-      "#10B981",
-      "#CBD5E1",
-      "#F59E0B",
-      "#60A5FA",
-    ],
+    colors: ["#EF4444", "#10B981", "#CBD5E1", "#F59E0B", "#60A5FA"],
 
     legend: {
       position: "bottom",
@@ -252,10 +237,7 @@ function RenderChart() {
               label: "Total Applications",
               color: "#A1A1AA",
               formatter: function (w) {
-                return w.globals.seriesTotals.reduce(
-                  (a, b) => a + b,
-                  0
-                );
+                return w.globals.seriesTotals.reduce((a, b) => a + b, 0);
               },
             },
           },
@@ -291,3 +273,114 @@ export function InitAnalytics() {
 }
 
 document.addEventListener("applications:changed", InitAnalytics);
+
+export function RenderAnalytic() {
+  return `
+<section class="Analytics">
+  <section class="top">
+    <div class="left">
+      <h1>Analytics</h1>
+      <p>Understand your job search performance.</p>
+    </div>
+    <div class="right">
+      <button class="add-application-btn">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="2.25"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="lucide lucide-plus preview-icon"
+        >
+          <path d="M5 12h14" />
+          <path d="M12 5v14" />
+        </svg>
+        Add application
+      </button>
+    </div>
+  </section>
+
+  <section class="Cards">
+    <!-- card-one -->
+    <div class="stat-card">
+      <div class="stat-header">
+        <span class="stat-label">Response rate</span>
+        <i data-lucide="target" class="stat-icon"></i>
+      </div>
+      <div class="stat-value" id="stat-value-res">57%</div>
+      <div class="stat-change">+8.4% from last month</div>
+    </div>
+
+    <!-- card-two -->
+    <div class="stat-card">
+      <div class="stat-header">
+        <span class="stat-label">Interview rate</span>
+        <i data-lucide="video" class="stat-icon"></i>
+      </div>
+      <div class="stat-value" id="stat-value-interview">29%</div>
+      <div class="stat-change">2 of 7 applications</div>
+    </div>
+
+    <!-- card-three -->
+    <div class="stat-card">
+      <div class="stat-header">
+        <span class="stat-label">Offer rate</span>
+        <i data-lucide="circle-check" class="stat-icon"></i>
+      </div>
+      <div class="stat-value" id="stat-value-offer">29%</div>
+      <div class="stat-change">Above 10% benchmark</div>
+    </div>
+
+    <!-- card-four -->
+    <div class="stat-card">
+      <div class="stat-header">
+        <span class="stat-label">Lastest Application</span>
+        <i data-lucide="clock" class="stat-icon"></i>
+      </div>
+      <div class="stat-value" id="stat-value-avg">6.2d</div>
+      <div class="stat-change">1.3 days faster</div>
+    </div>
+  </section>
+
+  <!-- Graph section -->
+  <section class="graph-section">
+    <!-- graph-one -->
+   <section class="graph-one">
+  <div class="graph-head">
+    <div>
+      <h2>Application performance</h2>
+      <p>Applications over time</p>
+    </div>
+
+    <select class="range-select" aria-label="Time range">
+      <option>Last 6 months</option>
+      <option>Last 3 months</option>
+      <option>Last 12 months</option>
+    </select>
+  </div>
+
+  <div class="chart-wrap">
+    <div id="chart"></div>
+  </div>
+</section>
+    <!-- graph-two -->
+    <section class="graph-two">
+  <div class="graph-head">
+    <div>
+      <h2>Stage distribution</h2>
+      <p>Where your applications stand</p>
+    </div>
+  </div>
+  <div class="chart-wrap">
+    <div id="status-chart"></div>
+  </div>
+</section>
+  </section>
+  <div id="modal-container"></div>
+</section>
+`;
+}

@@ -4,10 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="./src/css/index.css" />
+    <link rel="stylesheet" href="/src/css/root.css">
     <link rel="stylesheet" href="./src/js/components/forms/from.css">
+    <link rel="stylesheet" href="/src/css/dashboard.css">
+    <link rel="stylesheet" href="/src/css/application.css">
+    <link rel="stylesheet" href="src/css/analytics.css">
+    <link rel="stylesheet" href="src/css/interview.css">
+    <link rel="stylesheet" href="/src/css/kanbanboard.css">
     <title>Document</title>
   </head>
   <body>
+    
     <!-- NAvbar -->
   <nav>
   <section class="right">
@@ -29,25 +36,25 @@
 </nav>
 
     <!-- Sidebar -->
-    <aside>
+    <aside id="sidebar">
       <section class="big-top">
-        <section class="top">
+        <section class="gettop">
           <img src="/images/logo.png" alt="">
           <h2>Apply <span class="blue">Track</span></h2>
           <span class="line"></span>
         </section>
         <section class="mid-logs">
           <p class="sidebar-label">Workspace</p>
-          <h1 class="active-logs"><i data-lucide="layout-dashboard"></i>Dashborad</h1>
-          <h1><i data-lucide="calendar-days"></i>My Application</h1>
-          <h1><i data-lucide="chart-no-axes-combined"></i>Kanaban Board</h1>
-          <h1><i data-lucide="calendar-days"></i>Interviews</h1>
-          <h1><i data-lucide="file-search"></i>Analytics</h1>
+          <a href="#" data-page="dashboard" class="active-logs"><i data-lucide="layout-dashboard"></i>Dashborad</a>
+          <a href="#" data-page="application"><i data-lucide="calendar-days"></i>My Application</a>
+          <a href="#" data-page="kabanboard"><i data-lucide="chart-no-axes-combined"></i>Kanaban Board</a>
+          <a href="#" data-page="interview"><i data-lucide="calendar-days"></i>Interviews</a>
+          <a href="#" data-page="analytics"><i data-lucide="file-search"></i>Analytics</a>
         </section>
         <section class="semi-mid-logs">
           <p class="sidebar-label">Others</p>
           <span class="new-line"></span>
-          <h1><i data-lucide="file-search"></i> Resume Analyzer</h1>
+          <a href="#"><i data-lucide="file-search"></i> Resume Analyzer</a>
         </section>
       </section>
       <section class="big-end">

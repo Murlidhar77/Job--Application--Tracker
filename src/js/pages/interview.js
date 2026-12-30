@@ -10,37 +10,24 @@ async function OpenInterviewForm() {
   initInterviewForm();
 }
 
-document.addEventListener("click", function (e) {
-  if (e.target.closest(".add-application-btn")) {
-    OpenInterviewForm();
-  }
-});
-
 export function RenderInterview({
   upcomingContainer,
   completedContainer = null,
   showCompleted = true,
   countElement = null,
+  completedCountElement = null,
 }) {
   const interview = getInterview();
 
-  if (countElement) {
-    countElement.textContent = interview.length;
-  }
+  const upcoming = interview.filter((el) => el.status !== "completed");
+  const completed = interview.filter((el) => el.status === "completed");
+
+  if (countElement) countElement.textContent = upcoming.length;
+  if (completedCountElement)
+    completedCountElement.textContent = completed.length;
 
   upcomingContainer.innerHTML = "";
-
-  if (completedContainer) {
-    completedContainer.innerHTML = "";
-  }
-
-  const upcoming = interview.filter(
-    (element) => element.status !== "completed",
-  );
-
-  const completed = interview.filter(
-    (element) => element.status === "completed",
-  );
+  if (completedContainer) completedContainer.innerHTML = "";
 
   if (upcoming.length === 0) {
     upcomingContainer.innerHTML = `
@@ -134,6 +121,7 @@ export function RenderInterview({
           completedContainer,
           showCompleted,
           countElement,
+          completedCountElement,
         });
       });
     }
@@ -152,14 +140,85 @@ export function RenderInterview({
   }
 }
 
-let upcomingContainer = document.querySelector(".upcoming");
+export function InitInterview() {
+  const addBtn = document.querySelector(".interview .add-application-btn");
 
-const completedContainer = document.querySelector(".completed");
-
-if (upcomingContainer) {
-  RenderInterview({
-    upcomingContainer,
-    completedContainer,
-    countElement: document.querySelector("#count"),
+  addBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    OpenInterviewForm();
   });
+
+  RenderInterview({
+    upcomingContainer: document.querySelector("#upcoming-list"),
+    completedContainer: document.querySelector("#completed-list"),
+    countElement: document.querySelector("#count"),
+    completedCountElement: document.querySelector("#completed-count"),
+  });
+}
+
+export function RenderInterviewPage() {
+  return `
+<section class="interview">
+
+    <!-- Header -->
+    <section class="top">
+
+        <div class="left">
+            <h1>Interview</h1>
+            <p>Your interview starts from here. Prepare yourself.</p>
+        </div>
+
+        <div class="right">    
+  <button class="add-application-btn">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e3e3e3"
+          stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus preview-icon">
+          <path d="M5 12h14" />
+          <path d="M12 5v14" />
+        </svg>
+    Add Interview
+   </button>
+        </div>
+
+    </section>
+
+
+    <!-- Interview Sections -->
+    <section class="interview-solts">
+
+        <!-- Upcoming -->
+        <section class="upcoming">
+
+            <div class="upcoming-header">
+                <h2 class="upcoming-title">Upcoming</h2>
+
+                <span class="upcoming-count">
+                    <span id="count">0</span> scheduled
+                </span>
+            </div>
+
+            <!-- JavaScript renders upcoming interviews here -->
+            <div id="upcoming-list"></div>
+        </section>
+
+
+        <!-- Completed -->
+        <section class="completed">
+
+            <div class="completed-header">
+                <h2 class="completed-title">Completed</h2>
+
+                <span class="completed-count">
+                    <span id="completed-count">0</span> interviews
+                </span>
+            </div>
+
+            <!-- JavaScript renders completed interviews here -->
+            <div id="completed-list"></div>
+        </section>
+
+    </section>
+
+</section>
+
+`;
 }

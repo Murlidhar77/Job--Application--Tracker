@@ -80,8 +80,8 @@ main {
   height: 100%;
   min-width: 0;
   min-height: 0;
-  padding: 30px;
-  background-color: var(--color-primary-50);
+  padding: 5px;
+  background-color: var(--color-neutral-50);
   overflow-y: auto;
   overflow-x: hidden;
   box-sizing: border-box;
@@ -319,7 +319,7 @@ nav .right {
   flex-shrink: 0;
 }
 
-aside .top {
+.big-top .gettop {
   display: flex;
   align-items: center;
   gap: 9px;
@@ -327,17 +327,17 @@ aside .top {
   font-weight: 700;
 }
 
-aside .top img {
+aside .gettop img {
   width: 36px;
   height: 36px;
   object-fit: contain;
 }
 
-aside .top span {
+aside .gettop span {
   color: var(--color-primary-600);
 }
 
-.top .line {
+.gettop .line {
   display: none;
 }
 
@@ -387,8 +387,8 @@ aside::-webkit-scrollbar-track {
 
 /* Main navigation items */
 
-.mid-logs h1,
-.semi-mid-logs h1 {
+.mid-logs a,
+.semi-mid-logs a {
   margin: 0;
   cursor: pointer;
   color: var(--color-neutral-600);
@@ -407,22 +407,22 @@ aside::-webkit-scrollbar-track {
   white-space: nowrap;
 }
 
-.mid-logs h1:hover,
-.semi-mid-logs h1:hover {
+.mid-logs a:hover,
+.semi-mid-logs a:hover {
   background-color: var(--color-neutral-200);
   color: var(--color-neutral-900);
 }
 
-.mid-logs h1.active-logs,
-.semi-mid-logs h1.active-logs {
+.mid-logs a.active-logs,
+.semi-mid-logs a.active-logs {
   background-color: var(--color-primary-100);
   color: var(--color-primary-700);
 }
 
 /* Navigation icon sizing */
 
-.mid-logs h1 svg,
-.semi-mid-logs h1 svg {
+.mid-logs a svg,
+.semi-mid-logs a svg {
   width: 17px;
   height: 17px;
   flex-shrink: 0;
@@ -441,12 +441,9 @@ aside::-webkit-scrollbar-track {
   display: flex;
   align-items: center;
   gap: 9px;
-
   padding: 11px 0 3px;
   margin-top: 14px;
-
   border-top: 1px solid var(--color-neutral-200);
-
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
@@ -454,11 +451,9 @@ aside::-webkit-scrollbar-track {
   width: 32px;
   height: 32px;
   flex-shrink: 0;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   background-color: var(--color-neutral-900);
   border-radius: 9px;
 }

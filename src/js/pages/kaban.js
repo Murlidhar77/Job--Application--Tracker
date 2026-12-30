@@ -204,6 +204,136 @@ function Draghandle(cards) {
   handledargleave(offer);
   handledargleave(screening);
 }
-const cards = DeployCard();
-CountCard(cards);
-Draghandle(cards);
+export function InitKanban() {
+  const cards = DeployCard();
+  CountCard(cards);
+  Draghandle(cards);
+}
+
+export function RenderKabanboard() {
+  return `
+<section class="kanaban-board">
+  <section class="top">
+    <div class="left">
+      <h1>Kanban Board</h1>
+      <p>Move applications through your hiring pipeline.</p>
+    </div>
+    <div class="right">
+      <button class="add-application-btn">
+         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e3e3e3"
+          stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus preview-icon">
+          <path d="M5 12h14" />
+          <path d="M12 5v14" />
+        </svg>Add application
+      </button>
+    </div>
+  </section>
+
+  <section class="section-kaban-board">
+
+    <!-- Saved -->
+    <section class="column saved ">
+      <div class="column-header">
+        <div class="left">
+          <span class="dot"></span>
+          <h2>Saved</h2>
+          <p class="saved-count">0</p>
+        </div>
+
+        <button class="add-kanban" aria-label="Add to Saved">
+          <i data-lucide="plus"></i>
+        </button>
+      </div>
+
+      <button class="add-card">
+        <i data-lucide="plus"></i>
+        <span>Add application</span>
+      </button>
+    </section>
+
+    <!-- Applied -->
+    <section class="column applied">
+      <div class="column-header">
+        <div class="left">
+          <span class="dot"></span>
+          <h2>Applied</h2>
+          <p class="applied-count">0</p>
+        </div>
+
+        <button class="add-kanban" aria-label="Add to Applied">
+          <i data-lucide="plus"></i>
+        </button>
+      </div>
+
+      <button class="add-card">
+        <i data-lucide="plus"></i>
+        <span>Add application</span>
+      </button>
+    </section>
+
+    <!-- Screening -->
+    <section class="column screening">
+      <div class="column-header">
+        <div class="left">
+          <span class="dot"></span>
+          <h2>Screening</h2>
+          <p class="screening-count">0</p>
+        </div>
+
+        <button class="add-kanban" aria-label="Add to Screening">
+          <i data-lucide="plus"></i>
+        </button>
+      </div>
+
+      <button class="add-card">
+        <i data-lucide="plus"></i>
+        <span>Add application</span>
+      </button>
+    </section>
+
+    <!-- Interview -->
+    <section class="column interview">
+      <div class="column-header">
+        <div class="left">
+          <span class="dot"></span>
+          <h2>Interview</h2>
+          <p class="interview-count">0</p>
+        </div>
+
+        <button class="add-kanban" aria-label="Add to Interview">
+          <i data-lucide="plus"></i>
+        </button>
+      </div>
+
+      <button class="add-card">
+        <i data-lucide="plus"></i>
+        <span>Add application</span>
+      </button>
+    </section>
+
+    <!-- Offer -->
+    <section class="column offer">
+      <div class="column-header">
+        <div class="left">
+          <span class="dot"></span>
+          <h2>Offer</h2>
+          <p class="offer-count">0</p>
+        </div>
+
+        <button class="add-kanban" aria-label="Add to Offer">
+          <i data-lucide="plus"></i>
+        </button>
+      </div>
+
+      <button class="add-card">
+        <i data-lucide="plus"></i>
+        <span>Add application</span>
+      </button>
+    </section>
+
+  </section>
+
+  <div id="modal-container"></div>
+</section>
+`
+}

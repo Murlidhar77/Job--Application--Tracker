@@ -1,5 +1,5 @@
 import { initApplicationForm } from "./js/components/forms/form.js";
-
+import { Navigateto } from "./js/router.js";
 
 async function openApplicationForm() {
     const response = await fetch("/src/js/components/forms/form.html");
@@ -16,3 +16,17 @@ document.addEventListener("click", (e) => {
     openApplicationForm();
   }
 });
+
+let sidebar = document.querySelector("#sidebar")
+
+sidebar.addEventListener("click",(e)=>{
+  let link = e.target.closest("[data-page]")
+  if (!link) {
+    return
+  }
+  e.preventDefault()
+  const page = link.dataset.page
+  Navigateto(page)
+})
+
+Navigateto("dashboard")
