@@ -18,6 +18,50 @@ const colors = [
   "#0EA5E9",
 ];
 
+export function InitApplication() {
+  const tableBody = document.querySelector("#application-body");
+  if (!tableBody) return;
+
+  const updateBadges = () => {
+    const applications = getApplications();
+
+    document.querySelectorAll(".tab").forEach((tab) => {
+      const status = tab.querySelector(".label").textContent.trim().toLowerCase();
+
+      tab.querySelector(".badge").textContent =
+        status === "all"
+          ? applications.length
+          : applications.filter((app) => app.status === status).length;
+    });
+  };
+
+  tableBody.innerHTML = "";
+  Renderdata(tableBody);
+  updateBadges();
+
+  tableBody.onclick = (e) => {
+    if (e.target.closest(".delete-btn")) updateBadges();
+  };
+
+
+  let Tab = document.querySelectorAll(".tab")
+
+Tab.forEach(element => {
+  element.addEventListener("click",()=>{
+
+    Tab.forEach(item => {
+      item.classList.remove("active")
+    });
+
+
+    element.classList.add("active")
+
+  })
+});
+
+document.addEventListener("applications:changed", InitApplication);
+}
+
 document.addEventListener("click", (e) => {
   const morebutton = e.target.closest(".more-options");
 
@@ -28,6 +72,10 @@ document.addEventListener("click", (e) => {
 
   dropdown.classList.toggle("hidden");
 });
+
+
+
+
 
 export function Renderdata(tablebody) {
   const applications = getApplications();
@@ -105,7 +153,9 @@ export function Renderdata(tablebody) {
       DeleteRow(element.id);
       row.remove();
     });
+     tablebody.appendChild(row);
   });
+  
 }
 
 
@@ -250,6 +300,5 @@ export function Renderapplication() {
       </tbody>
     </table>
   </section>
-  <div id="modal-container"></div>
 </section>`
 }

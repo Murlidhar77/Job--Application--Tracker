@@ -278,9 +278,9 @@ export function RenderAnalytic() {
   return `
 <section class="Analytics">
   <section class="top">
-    <div class="left">
-      <h1>Analytics</h1>
-      <p>Understand your job search performance.</p>
+    <div class="left page-header">
+      <h1 class="page-title">Analytics</h1>
+      <p class="page-subtitle">Understand your job search performance.</p>
     </div>
     <div class="right">
       <button class="add-application-btn">
@@ -309,7 +309,7 @@ export function RenderAnalytic() {
     <div class="stat-card">
       <div class="stat-header">
         <span class="stat-label">Response rate</span>
-        <i data-lucide="target" class="stat-icon"></i>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-target preview-icon"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
       </div>
       <div class="stat-value" id="stat-value-res">57%</div>
       <div class="stat-change">+8.4% from last month</div>
@@ -319,7 +319,7 @@ export function RenderAnalytic() {
     <div class="stat-card">
       <div class="stat-header">
         <span class="stat-label">Interview rate</span>
-        <i data-lucide="video" class="stat-icon"></i>
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-video preview-icon"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>
       </div>
       <div class="stat-value" id="stat-value-interview">29%</div>
       <div class="stat-change">2 of 7 applications</div>
@@ -329,7 +329,7 @@ export function RenderAnalytic() {
     <div class="stat-card">
       <div class="stat-header">
         <span class="stat-label">Offer rate</span>
-        <i data-lucide="circle-check" class="stat-icon"></i>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check preview-icon"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg>
       </div>
       <div class="stat-value" id="stat-value-offer">29%</div>
       <div class="stat-change">Above 10% benchmark</div>
@@ -339,7 +339,7 @@ export function RenderAnalytic() {
     <div class="stat-card">
       <div class="stat-header">
         <span class="stat-label">Lastest Application</span>
-        <i data-lucide="clock" class="stat-icon"></i>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info preview-icon"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
       </div>
       <div class="stat-value" id="stat-value-avg">6.2d</div>
       <div class="stat-change">1.3 days faster</div>
@@ -380,7 +380,7 @@ export function RenderAnalytic() {
   </div>
 </section>
   </section>
-  <div id="modal-container"></div>
 </section>
+
 `;
 }

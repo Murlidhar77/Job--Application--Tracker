@@ -19,6 +19,7 @@
   --color-neutral-0: #ffffff;
   --color-neutral-50: #f8fafc;
   --color-neutral-100: #f1f5f9;
+  --color-neutral-150: #F5F8FA;
   --color-neutral-200: #e5e9f0;
   --color-neutral-300: #d3d9e3;
   --color-neutral-400: #a3acbb;
@@ -35,7 +36,7 @@
   --bg-muted: var(--color-neutral-50);
   --bg-hover: var(--color-neutral-50);
 
-  --border-default: var(--color-neutral-200);
+  --border-default: var(--color-neutral-300);
   --border-subtle: var(--color-neutral-100);
   --border-strong: var(--color-neutral-300);
 

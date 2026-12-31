@@ -5,6 +5,12 @@ import { CreateGraph } from "./analytics.js";
 import ApexCharts from "https://cdn.jsdelivr.net/npm/apexcharts@3.54.1/+esm";
 
 export function InitDashboard() {
+    if (!document.querySelector("#total-app")) return;
+
+
+  document.querySelector("#table-body-one").innerHTML = "";
+  document.querySelector("#table-body-two").innerHTML = "";
+
   const applications = getApplications();
   const countByStatus = (status) =>
     applications.filter((app) => app.status === status).length;
@@ -28,6 +34,7 @@ export function InitDashboard() {
   });
 
   Creatareagraph();
+  document.addEventListener("applications:changed", InitDashboard);
 }
 
 function Creatareagraph() {

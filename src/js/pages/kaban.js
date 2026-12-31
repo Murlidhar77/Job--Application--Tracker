@@ -205,26 +205,28 @@ function Draghandle(cards) {
   handledargleave(screening);
 }
 export function InitKanban() {
+  const board = document.querySelector(".kanaban-board"); 
+  if (!board) return;
+    board.querySelectorAll(".column").forEach((list) => {
+    list.innerHTML = "";   
+  });
   const cards = DeployCard();
   CountCard(cards);
   Draghandle(cards);
+  document.addEventListener("applications:changed", InitKanban);
 }
 
 export function RenderKabanboard() {
   return `
 <section class="kanaban-board">
   <section class="top">
-    <div class="left">
-      <h1>Kanban Board</h1>
-      <p>Move applications through your hiring pipeline.</p>
+    <div class="left page-header">
+      <h1 class="page-title">Kanban Board</h1>
+      <p class="page-subtitle">Move applications through your hiring pipeline.</p>
     </div>
     <div class="right">
       <button class="add-application-btn">
-         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e3e3e3"
-          stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus preview-icon">
-          <path d="M5 12h14" />
-          <path d="M12 5v14" />
-        </svg>Add application
+        <i data-lucide="plus"></i>Add application
       </button>
     </div>
   </section>
@@ -241,12 +243,12 @@ export function RenderKabanboard() {
         </div>
 
         <button class="add-kanban" aria-label="Add to Saved">
-          <i data-lucide="plus"></i>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f5f5f5" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus preview-icon"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
         </button>
       </div>
 
       <button class="add-card">
-        <i data-lucide="plus"></i>
+       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f5f5f5" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus preview-icon"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
         <span>Add application</span>
       </button>
     </section>
@@ -261,12 +263,12 @@ export function RenderKabanboard() {
         </div>
 
         <button class="add-kanban" aria-label="Add to Applied">
-          <i data-lucide="plus"></i>
+         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f5f5f5" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus preview-icon"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
         </button>
       </div>
 
       <button class="add-card">
-        <i data-lucide="plus"></i>
+       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f5f5f5" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus preview-icon"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
         <span>Add application</span>
       </button>
     </section>
@@ -281,12 +283,12 @@ export function RenderKabanboard() {
         </div>
 
         <button class="add-kanban" aria-label="Add to Screening">
-          <i data-lucide="plus"></i>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f5f5f5" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus preview-icon"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
         </button>
       </div>
 
       <button class="add-card">
-        <i data-lucide="plus"></i>
+       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f5f5f5" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus preview-icon"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
         <span>Add application</span>
       </button>
     </section>
@@ -301,12 +303,12 @@ export function RenderKabanboard() {
         </div>
 
         <button class="add-kanban" aria-label="Add to Interview">
-          <i data-lucide="plus"></i>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f5f5f5" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus preview-icon"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
         </button>
       </div>
 
       <button class="add-card">
-        <i data-lucide="plus"></i>
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f5f5f5" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus preview-icon"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
         <span>Add application</span>
       </button>
     </section>
@@ -321,12 +323,12 @@ export function RenderKabanboard() {
         </div>
 
         <button class="add-kanban" aria-label="Add to Offer">
-          <i data-lucide="plus"></i>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f5f5f5" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus preview-icon"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
         </button>
       </div>
 
       <button class="add-card">
-        <i data-lucide="plus"></i>
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f5f5f5" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus preview-icon"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
         <span>Add application</span>
       </button>
     </section>

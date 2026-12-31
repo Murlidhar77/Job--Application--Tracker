@@ -11,6 +11,23 @@ async function openApplicationForm() {
     initApplicationForm();
 }
 
+
+const sidebarlinks = document.querySelectorAll(".sidebar-link")
+
+sidebarlinks.forEach((link) => {
+  link.addEventListener("click", () => {
+
+    
+    sidebarlinks.forEach((item) => {
+      item.classList.remove("active-logs");
+    });
+
+   
+    link.classList.add("active-logs");
+  });
+});
+
+
 document.addEventListener("click", (e) => {
   if (e.target.closest(".add-application-btn")) {
     openApplicationForm();

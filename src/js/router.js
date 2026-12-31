@@ -1,4 +1,4 @@
-import { Renderapplication } from "./pages/application.js";
+import { Renderapplication,InitApplication } from "./pages/application.js";
 import { RenderAnalytic ,InitAnalytics} from "./pages/analytics.js";
 import { RenderInterviewPage,InitInterview } from "./pages/interview.js";
 import { RenderKabanboard, InitKanban } from "./pages/kaban.js";
@@ -15,6 +15,7 @@ const routes = {
 };
 
 const initializers = {
+  application:InitApplication,
   kabanboard: InitKanban,
   dashboard: InitDashboard,
   interview:InitInterview,

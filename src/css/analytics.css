@@ -220,10 +220,7 @@
   margin: 8px 0 18px;
 }
 
-.chart-wrap canvas {
-  width: 100% !important;
-  height: 100% !important;
-}
+
 #chart {
   width: 100%;
   min-width: 0;
@@ -284,4 +281,10 @@
   .bar-wrap {
     min-height: 240px;
   }
+}
+.Analytics .graph-section .chart-wrap,
+.Analytics .graph-section .chart-wrap > div {
+  height: auto;
+  max-height: none;
+  overflow: visible;
 }
