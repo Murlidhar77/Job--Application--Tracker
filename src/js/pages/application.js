@@ -111,6 +111,7 @@ export function Renderdata(tablebody) {
     <td>
       <span class="status status--${element.status}">
         <select name="status">
+        <option value="saved" ${element.status === "saved" ? "selected" : ""}>Saved</option>
           <option value="applied" ${element.status === "applied" ? "selected" : ""}>Applied</option>
           <option value="screening" ${element.status === "screening" ? "selected" : ""}>Screening</option>
           <option value="interview" ${element.status === "interview" ? "selected" : ""}>Interview</option>
@@ -160,15 +161,14 @@ export function Renderdata(tablebody) {
       DeleteRow(element.id);
       row.remove();
     });
+    row.dataset.status = element.status;
     tablebody.appendChild(row);
   });
 }
 
 export function Renderapplication() {
-  return `
-
-<section class="application">
-  <!-- top section -->
+  return ` 
+  <section class = "application">
   <section class="top">
     <div class="left page-header">
       <h1 class="page-title">My Application</h1>
@@ -214,8 +214,8 @@ export function Renderapplication() {
           <span class="badge">1</span>
         </button>
         <button class="tab">
-      <span class="label">Rejected</span>
-       <span class="badge">0</span>
+  <span class="label">Rejected</span>
+  <span class="badge">0</span>
 </button>
       </div>
     </div>
@@ -261,7 +261,5 @@ export function Renderapplication() {
     </table>
   </section>
   <div id="modal-container"></div>
-  <script type="module" src="../src/js/pages/application.js"></script>
-  <script type="module" src="../src/main.js"></script>
 </section>`;
 }
