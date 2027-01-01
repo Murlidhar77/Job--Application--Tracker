@@ -27,7 +27,10 @@ export function InitApplication() {
     const applications = getApplications();
 
     document.querySelectorAll(".tab").forEach((tab) => {
-      const status = tab.querySelector(".label").textContent.trim().toLowerCase();
+      const status = tab
+        .querySelector(".label")
+        .textContent.trim()
+        .toLowerCase();
 
       tab.querySelector(".badge").textContent =
         status === "all"
@@ -43,22 +46,29 @@ export function InitApplication() {
   tableBody.onclick = (e) => {
     if (e.target.closest(".delete-btn")) updateBadges();
   };
+  const tabs = document.querySelectorAll(".tab");
 
+  const showRows = (tab) => {
+    const selected = tab
+      .querySelector(".label")
+      .textContent.trim()
+      .toLowerCase();
 
-  let Tab = document.querySelectorAll(".tab")
-
-Tab.forEach(element => {
-  element.addEventListener("click",()=>{
-    
-    Tab.forEach(item => {
-      item.classList.remove("active")
+    tableBody.querySelectorAll("tr").forEach((row) => {
+      row.hidden = selected !== "all" && row.dataset.status !== selected;
     });
+  };
 
+  tabs.forEach((tab) => {
+    tab.onclick = () => {
+      tabs.forEach((item) => item.classList.remove("active"));
+      tab.classList.add("active");
+      showRows(tab);
+    };
+  });
 
-    element.classList.add("active")
-
-  })
-});
+  const activeTab = document.querySelector(".tab.active");
+  if (activeTab) showRows(activeTab);
 }
 
 document.addEventListener("applications:changed", InitApplication);
@@ -73,10 +83,6 @@ document.addEventListener("click", (e) => {
 
   dropdown.classList.toggle("hidden");
 });
-
-
-
-
 
 export function Renderdata(tablebody) {
   const applications = getApplications();
@@ -154,11 +160,9 @@ export function Renderdata(tablebody) {
       DeleteRow(element.id);
       row.remove();
     });
-     tablebody.appendChild(row);
+    tablebody.appendChild(row);
   });
-  
 }
-
 
 export function Renderapplication() {
   return `
@@ -166,10 +170,11 @@ export function Renderapplication() {
 <section class="application">
   <!-- top section -->
   <section class="top">
-    <div class="left">
-      <h1>My Application</h1>
-      <p>Manage and track Every opportunity in one place</p>
+    <div class="left page-header">
+      <h1 class="page-title">My Application</h1>
+      <p class="page-subtitle">Manage and track Every opportunity in one place</p>
     </div>
+
     <div class="right">
       <button class="add-application-btn">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e3e3e3"
@@ -208,6 +213,10 @@ export function Renderapplication() {
           <span class="label">Offer</span>
           <span class="badge">1</span>
         </button>
+        <button class="tab">
+      <span class="label">Rejected</span>
+       <span class="badge">0</span>
+</button>
       </div>
     </div>
 
@@ -248,58 +257,11 @@ export function Renderapplication() {
         </tr>
       </thead>
       <tbody id="application-body">
-        <td>
-          <div class="company-cell">
-            <div class="logo" style="--logo-bg: #6366d1">Li</div>
-            <div class="job-info">
-              <h3 class="role">Senior Product Designer</h3>
-              <p class="company-details">Linear · San Francisco, CA</p>
-            </div>
-          </div>
-        </td>
-        <td>
-          <span class="status status--offer">
-            <select name="status" id="status">
-              <option value="" disabled selected>Select Status</option>
-              <option value="applied">Applied</option>
-              <option value="screening">Screening</option>
-              <option value="interview">Interview</option>
-              <option value="offer">Offer</option>
-              <option value="rejected">Rejected</option>
-            </select>
-          </span>
-        </td>
-        <td><span class="date">May 20</span></td>
-        <td><span class="salary">$145k–$175k</span></td>
-        <td>
-          <div class="action-menu">
-
-            <button class="more-options">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                <circle cx="12" cy="12" r="1" />
-                <circle cx="19" cy="12" r="1" />
-                <circle cx="5" cy="12" r="1" />
-              </svg>
-            </button>
-
-            <div class="dropdown-menu hidden">
-              <button class="edit-btn">
-                Edit
-              </button>
-
-              <button class="delete-btn">
-
-                Delete
-              </button>
-            </div>
-
-          </div>
-        </td>
-        </tr>
-
       </tbody>
     </table>
   </section>
-</section>`
+  <div id="modal-container"></div>
+  <script type="module" src="../src/js/pages/application.js"></script>
+  <script type="module" src="../src/main.js"></script>
+</section>`;
 }
