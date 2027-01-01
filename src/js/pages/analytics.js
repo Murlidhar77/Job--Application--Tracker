@@ -274,6 +274,13 @@ export function InitAnalytics() {
 
 document.addEventListener("applications:changed", InitAnalytics);
 
+
+export function DestroyAnalyticsCharts() {
+  barChartInstance?.destroy();
+  donutChartInstance?.destroy();
+  barChartInstance = null;
+  donutChartInstance = null;
+}
 export function RenderAnalytic() {
   return `
 <section class="Analytics">

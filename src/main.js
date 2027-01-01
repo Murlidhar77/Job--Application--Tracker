@@ -1,14 +1,14 @@
 import { initApplicationForm } from "./js/components/forms/form.js";
 import { Navigateto } from "./js/router.js";
-
+import { DestroyAnalyticsCharts } from "./js/pages/analytics.js";
+import { DestroyDashboardChart } from "./js/pages/dashboard.js";
 async function openApplicationForm() {
     const response = await fetch("/src/js/components/forms/form.html");
 
     const html = await response.text();
- 
     document.getElementById("modal-container").innerHTML = html;
-
     initApplicationForm();
+    
 }
 
 
@@ -43,6 +43,10 @@ sidebar.addEventListener("click",(e)=>{
   }
   e.preventDefault()
   const page = link.dataset.page
+
+  DestroyAnalyticsCharts()
+  DestroyDashboardChart()
+
   Navigateto(page)
 })
 

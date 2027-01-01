@@ -5,8 +5,7 @@ import { CreateGraph } from "./analytics.js";
 import ApexCharts from "https://cdn.jsdelivr.net/npm/apexcharts@3.54.1/+esm";
 
 export function InitDashboard() {
-    if (!document.querySelector("#total-app")) return;
-
+  if (!document.querySelector("#total-app")) return;
 
   document.querySelector("#table-body-one").innerHTML = "";
   document.querySelector("#table-body-two").innerHTML = "";
@@ -35,6 +34,13 @@ export function InitDashboard() {
 
   Creatareagraph();
   document.addEventListener("applications:changed", InitDashboard);
+}
+
+let areaChart = null;
+
+export function DestroyDashboardChart() {
+  areaChart?.destroy();
+  areaChart = null;
 }
 
 function Creatareagraph() {
@@ -149,11 +155,11 @@ function Creatareagraph() {
     },
   };
 
-  const chart = new ApexCharts(chartElement, options);
+  DestroyDashboardChart();
+  areaChart = new ApexCharts(chartElement, options);
+  areaChart.render();
 
-  chart.render();
-
-  return chart;
+  return areaChart;
 }
 
 Creatareagraph();
@@ -438,5 +444,5 @@ export function RenderDashboards() {
     </section>
   </section>
 </section>
-`
+`;
 }

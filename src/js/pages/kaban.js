@@ -1,8 +1,9 @@
 import { getApplications } from "../service/applicationservice.js";
 import { UpdateApplicationStatus } from "../service/applicationservice.js";
-const application = getApplications();
+
 
 function Createcard() {
+  const application = getApplications();
   const Cardarray = application.map((element) => {
     let date = new Date(element.dateApplied);
     let month = date.toLocaleString("en-US", {
@@ -204,17 +205,21 @@ function Draghandle(cards) {
   handledargleave(offer);
   handledargleave(screening);
 }
+
 export function InitKanban() {
-  const board = document.querySelector(".kanaban-board"); 
+  const board = document.querySelector(".kanaban-board");
   if (!board) return;
-    board.querySelectorAll(".column").forEach((list) => {
-    list.innerHTML = "";   
-  });
+
+  board.querySelectorAll(".card").forEach((card) => card.remove());
+
   const cards = DeployCard();
   CountCard(cards);
   Draghandle(cards);
-  document.addEventListener("applications:changed", InitKanban);
 }
+
+document.addEventListener("applications:changed", InitKanban);
+
+document.addEventListener("applications:changed", InitKanban);
 
 export function RenderKabanboard() {
   return `
@@ -226,7 +231,7 @@ export function RenderKabanboard() {
     </div>
     <div class="right">
       <button class="add-application-btn">
-        <i data-lucide="plus"></i>Add application
+        Add application
       </button>
     </div>
   </section>
@@ -337,5 +342,5 @@ export function RenderKabanboard() {
 
   <div id="modal-container"></div>
 </section>
-`
+`;
 }

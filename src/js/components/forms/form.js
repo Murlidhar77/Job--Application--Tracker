@@ -1,5 +1,4 @@
 import { addApplication } from "../../service/applicationservice.js";
-import { Renderdata } from "../../pages/application.js";
 export function initApplicationForm() {
   const form = document.getElementById("applicationForm");
   const cancelbtn = document.getElementById("closeModalBtn");
@@ -33,7 +32,6 @@ export function initApplicationForm() {
     form.reset();
     document.getElementById("modal-container").innerHTML = "";
     console.log(values);
-    Renderdata()
     document.dispatchEvent(new CustomEvent("applications:changed"));
   });
 }

@@ -19,6 +19,7 @@ const colors = [
 ];
 
 export function InitApplication() {
+  console.log("bell heard");
   const tableBody = document.querySelector("#application-body");
   if (!tableBody) return;
 
@@ -48,7 +49,7 @@ export function InitApplication() {
 
 Tab.forEach(element => {
   element.addEventListener("click",()=>{
-
+    
     Tab.forEach(item => {
       item.classList.remove("active")
     });
@@ -58,9 +59,9 @@ Tab.forEach(element => {
 
   })
 });
+}
 
 document.addEventListener("applications:changed", InitApplication);
-}
 
 document.addEventListener("click", (e) => {
   const morebutton = e.target.closest(".more-options");

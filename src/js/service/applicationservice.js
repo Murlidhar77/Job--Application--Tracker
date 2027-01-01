@@ -30,7 +30,8 @@ export function addinterview(data) {
 
 export function UpdateApplicationStatus(id,newstatus){
  applications = applications.map((item) => {
-    if (item.id === id) {
+
+    if (String(item.id) === String(id)) {
       return {
         ...item,
         status: newstatus,
