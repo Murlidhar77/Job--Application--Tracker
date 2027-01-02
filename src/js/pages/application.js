@@ -18,8 +18,34 @@ const colors = [
   "#0EA5E9",
 ];
 
+
+
+
+let searchterm = "";
+
+function applyFilters() {
+  const label = document.querySelector(".tab.active .label");
+  const status = label ? label.textContent.trim().toLowerCase() : "all";
+
+  document.querySelectorAll("#application-body tr").forEach((row) => {
+    const matchesStatus = status === "all" || row.dataset.status === status;
+    const matchesSearch = row.dataset.search.includes(searchterm);
+
+    row.hidden = !(matchesStatus && matchesSearch);
+  });
+}
+
+function handleSearch(e) {
+  searchterm = (e.detail ?? "").trim().toLowerCase();
+  applyFilters();
+}
+
+
+
+
+
 export function InitApplication() {
-  console.log("bell heard");
+
   const tableBody = document.querySelector("#application-body");
   if (!tableBody) return;
 
@@ -46,31 +72,22 @@ export function InitApplication() {
   tableBody.onclick = (e) => {
     if (e.target.closest(".delete-btn")) updateBadges();
   };
+
+
+
   const tabs = document.querySelectorAll(".tab");
-
-  const showRows = (tab) => {
-    const selected = tab
-      .querySelector(".label")
-      .textContent.trim()
-      .toLowerCase();
-
-    tableBody.querySelectorAll("tr").forEach((row) => {
-      row.hidden = selected !== "all" && row.dataset.status !== selected;
-    });
-  };
-
   tabs.forEach((tab) => {
     tab.onclick = () => {
       tabs.forEach((item) => item.classList.remove("active"));
       tab.classList.add("active");
-      showRows(tab);
+      applyFilters();
     };
   });
 
-  const activeTab = document.querySelector(".tab.active");
-  if (activeTab) showRows(activeTab);
+  applyFilters();
 }
 
+window.addEventListener("application-search", handleSearch);
 document.addEventListener("applications:changed", InitApplication);
 
 document.addEventListener("click", (e) => {
@@ -89,6 +106,7 @@ export function Renderdata(tablebody) {
   applications.forEach((element) => {
     const date = new Date(element.dateApplied);
     let row = document.createElement("tr");
+    row.dataset.search = `${element.company} ${element.role}`.toLowerCase();
     const month = date.toLocaleString("en-US", {
       month: "short",
     });
